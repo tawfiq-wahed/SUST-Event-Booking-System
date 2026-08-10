@@ -110,7 +110,7 @@ const AuditoriumCard = ({ auditorium }) => {
             className="ml-0 w-full"
             onClick={handleBooking}
           >
-            Book Auditorium
+            Book Venue
           </Button>
 
         </div>

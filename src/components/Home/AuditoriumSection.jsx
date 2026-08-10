@@ -13,7 +13,7 @@ const AuditoriumSection = () => {
           </span>
 
           <h2 className="mt-3 text-4xl font-bold text-gray-900">
-            Find the Perfect Auditorium
+            Find the Perfect Auditorium or Ground
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-gray-700">

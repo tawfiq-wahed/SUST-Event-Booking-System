@@ -18,7 +18,7 @@ const CTASection = () => {
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Link to="/venues">
             <Button variant="primary">
-              Book an Auditorium
+              Book an Auditorium & Ground
             </Button>
           </Link>
 

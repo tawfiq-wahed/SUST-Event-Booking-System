@@ -1,6 +1,9 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-// Public pages
+// =========================================================
+// PUBLIC PAGES
+// =========================================================
+
 import Home from "../pages/Home";
 import Event from "../pages/Event";
 import EventDetails from "../pages/EventDetails";
@@ -14,28 +17,49 @@ import Booking from "../pages/Booking";
 import MyBookings from "../pages/MyBookings";
 import BookingDetails from "../pages/BookingDetails";
 import Profile from "../pages/Profile";
+import Notifications from "../pages/Notifications";
 
-// Layouts
+// =========================================================
+// ADMIN PAGES
+// =========================================================
+
+import AdminUsers from "../pages/admin/AdminUsers";
+import AdminDashboard from "../pages/admin/AdminDashboard";
+import AdminBookings from "../pages/admin/AdminBookings";
+import AdminSchedule from "../pages/admin/AdminSchedule";
+import AdminVenues from "../pages/admin/AdminVenues";
+
+// =========================================================
+// LAYOUTS
+// =========================================================
+
 import PublicLayout from "../layouts/PublicLayout";
 import AdminLayout from "../components/admin/AdminLayout";
 
-// Admin
+// =========================================================
+// ADMIN ROUTE PROTECTION
+// =========================================================
+
 import AdminRoute from "../components/admin/AdminRoute";
-import AdminDashboard from "../pages/admin/AdminDashboard";
 
 const Approute = () => {
   return (
     <BrowserRouter>
       <Routes>
 
-        {/* ========================================= */}
-        {/* PUBLIC ROUTES */}
-        {/* ========================================= */}
+        {/* =====================================================
+            PUBLIC ROUTES
+        ===================================================== */}
 
         <Route element={<PublicLayout />}>
 
-          <Route path="/" element={<Home />} />
+          {/* Home */}
+          <Route
+            path="/"
+            element={<Home />}
+          />
 
+          {/* Events */}
           <Route
             path="/event"
             element={<Event />}
@@ -46,46 +70,49 @@ const Approute = () => {
             element={<EventDetails />}
           />
 
+          {/* Venues */}
           <Route
             path="/venues"
             element={<Venues />}
           />
 
+          {/* Booking */}
           <Route
             path="/booking/:auditoriumId"
             element={<Booking />}
           />
 
+          {/* My Bookings */}
           <Route
             path="/my-bookings"
             element={<MyBookings />}
           />
 
+          {/* Booking Details */}
           <Route
             path="/booking-details/:bookingId"
             element={<BookingDetails />}
           />
 
+          {/* Notifications */}
+          <Route
+            path="/notifications"
+            element={<Notifications />}
+          />
+
+          {/* Profile */}
           <Route
             path="/profile"
             element={<Profile />}
           />
 
+          {/* About */}
           <Route
             path="/about"
             element={<About />}
           />
 
-          <Route
-            path="/login"
-            element={<Login />}
-          />
-
-          <Route
-            path="/register"
-            element={<Register />}
-          />
-
+          {/* Dashboard */}
           <Route
             path="/dashboard"
             element={<Dashboard />}
@@ -93,28 +120,65 @@ const Approute = () => {
 
         </Route>
 
+        {/* =====================================================
+            AUTH ROUTES
+        ===================================================== */}
 
-        {/* ========================================= */}
-        {/* ADMIN ROUTES */}
-        {/* ========================================= */}
+        <Route
+          path="/login"
+          element={<Login />}
+        />
+
+        <Route
+          path="/register"
+          element={<Register />}
+        />
+
+        {/* =====================================================
+            ADMIN ROUTES
+        ===================================================== */}
 
         <Route element={<AdminRoute />}>
 
           <Route element={<AdminLayout />}>
 
+            {/* Admin Dashboard */}
             <Route
               path="/admin"
               element={<AdminDashboard />}
+            />
+
+            {/* Booking Requests */}
+            <Route
+              path="/admin/bookings"
+              element={<AdminBookings />}
+            />
+
+            {/* Schedule Management */}
+            <Route
+              path="/admin/schedule"
+              element={<AdminSchedule />}
+            />
+
+            {/* Venue Management */}
+            <Route
+              path="/admin/venues"
+              element={<AdminVenues />}
+            />
+
+            {/* Users */}
+            <Route
+              path="/admin/users"
+              element={<AdminUsers />}
             />
 
           </Route>
 
         </Route>
 
-
-        {/* ========================================= */}
-        {/* 404 */}
-        {/* ========================================= */}
+        {/* =====================================================
+            404
+        ===================================================== */}
 
         <Route
           path="*"

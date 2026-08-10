@@ -1,5 +1,4 @@
-
-import { useMemo } from "react";
+import { useEffect, useState } from "react";
 import {
   ClipboardList,
   Clock3,
@@ -13,76 +12,184 @@ import {
 import auditoriumData from "../../data/auditoriumData";
 
 const AdminDashboard = () => {
+  // =========================================
+  // STATE
+  // =========================================
 
-  const bookings = useMemo(() => {
-    return (
-      JSON.parse(
-        localStorage.getItem("bookings")
-      ) || []
-    );
+  const [bookings, setBookings] = useState([]);
+  const [users, setUsers] = useState([]);
+
+  // =========================================
+  // LOAD DATA
+  // =========================================
+
+  const loadDashboardData = () => {
+    const storedBookings =
+      JSON.parse(localStorage.getItem("bookings")) || [];
+
+    const storedUsers =
+      JSON.parse(localStorage.getItem("users")) || [];
+
+    setBookings(storedBookings);
+    setUsers(storedUsers);
+  };
+
+  // =========================================
+  // INITIAL LOAD
+  // =========================================
+
+  useEffect(() => {
+    loadDashboardData();
   }, []);
 
-  const users = useMemo(() => {
-    return (
-      JSON.parse(
-        localStorage.getItem("users")
-      ) || []
+  // =========================================
+  // LISTEN FOR BOOKING UPDATES
+  // =========================================
+  //
+  // This handles updates made in the same tab.
+  // Example:
+  // User cancels booking
+  //       ↓
+  // localStorage changes
+  //       ↓
+  // "bookingsUpdated" event
+  //       ↓
+  // Admin Dashboard reloads
+  //
+  // =========================================
+
+  useEffect(() => {
+    const handleBookingsUpdated = () => {
+      loadDashboardData();
+    };
+
+    window.addEventListener(
+      "bookingsUpdated",
+      handleBookingsUpdated
     );
+
+    return () => {
+      window.removeEventListener(
+        "bookingsUpdated",
+        handleBookingsUpdated
+      );
+    };
   }, []);
+
+  // =========================================
+  // LISTEN FOR LOCAL STORAGE CHANGES
+  // =========================================
+  //
+  // This handles changes from another browser
+  // tab/window.
+  //
+  // =========================================
+
+  useEffect(() => {
+    const handleStorageChange = (event) => {
+      if (
+        event.key === "bookings" ||
+        event.key === "users"
+      ) {
+        loadDashboardData();
+      }
+    };
+
+    window.addEventListener(
+      "storage",
+      handleStorageChange
+    );
+
+    return () => {
+      window.removeEventListener(
+        "storage",
+        handleStorageChange
+      );
+    };
+  }, []);
+
+  // =========================================
+  // STATS
+  // =========================================
+
+  const totalVenues = auditoriumData.length;
+
+  const totalUsers = users.length;
+
+  const totalBookings = bookings.length;
+
+  const pendingBookings = bookings.filter(
+    (booking) =>
+      booking.status === "Pending"
+  ).length;
+
+  const approvedBookings = bookings.filter(
+    (booking) =>
+      booking.status === "Approved"
+  ).length;
+
+  const rejectedBookings = bookings.filter(
+    (booking) =>
+      booking.status === "Rejected"
+  ).length;
+
+  // =========================================
+  // STAT CARDS
+  // =========================================
 
   const stats = [
     {
       title: "Total Venues",
-      value: auditoriumData.length,
+      value: totalVenues,
       icon: Building2,
       description: "Registered auditoriums",
       style: "bg-green-50 text-green-800",
     },
+
     {
       title: "Total Users",
-      value: users.length,
+      value: totalUsers,
       icon: Users,
       description: "Registered users",
       style: "bg-blue-50 text-blue-700",
     },
+
     {
       title: "Total Bookings",
-      value: bookings.length,
+      value: totalBookings,
       icon: ClipboardList,
       description: "All booking requests",
       style: "bg-purple-50 text-purple-700",
     },
+
     {
       title: "Pending Requests",
-      value: bookings.filter(
-        (booking) =>
-          booking.status === "Pending"
-      ).length,
+      value: pendingBookings,
       icon: Clock3,
       description: "Waiting for approval",
       style: "bg-yellow-50 text-yellow-700",
     },
+
     {
       title: "Approved",
-      value: bookings.filter(
-        (booking) =>
-          booking.status === "Approved"
-      ).length,
+      value: approvedBookings,
       icon: CheckCircle2,
       description: "Approved bookings",
       style: "bg-emerald-50 text-emerald-700",
     },
+
     {
       title: "Rejected",
-      value: bookings.filter(
-        (booking) =>
-          booking.status === "Rejected"
-      ).length,
+      value: rejectedBookings,
       icon: XCircle,
       description: "Rejected requests",
       style: "bg-red-50 text-red-700",
     },
   ];
+
+  // =========================================
+  // RECENT BOOKINGS
+  // =========================================
 
   const recentBookings = [...bookings]
     .sort(
@@ -91,6 +198,10 @@ const AdminDashboard = () => {
         new Date(a.createdAt || 0)
     )
     .slice(0, 5);
+
+  // =========================================
+  // STATUS STYLE
+  // =========================================
 
   const getStatusStyle = (status) => {
     switch (status) {
@@ -111,12 +222,18 @@ const AdminDashboard = () => {
     }
   };
 
+  // =========================================
+  // UI
+  // =========================================
+
   return (
-    <div>
+    <div className="space-y-8">
 
-      {/* Header */}
-      <div className="mb-8">
+      {/* =====================================
+          HEADER
+      ===================================== */}
 
+      <div>
         <p className="text-sm font-semibold uppercase tracking-wide text-green-700">
           Administration
         </p>
@@ -126,12 +243,15 @@ const AdminDashboard = () => {
         </h1>
 
         <p className="mt-2 text-gray-600">
-          Overview of your university venue booking system.
+          Overview of your university venue
+          booking system.
         </p>
-
       </div>
 
-      {/* Statistics */}
+      {/* =====================================
+          STATISTICS
+      ===================================== */}
+
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
 
         {stats.map((stat) => {
@@ -146,6 +266,7 @@ const AdminDashboard = () => {
               <div className="flex items-start justify-between">
 
                 <div>
+
                   <p className="text-sm font-medium text-gray-500">
                     {stat.title}
                   </p>
@@ -157,6 +278,7 @@ const AdminDashboard = () => {
                   <p className="mt-1 text-xs text-gray-500">
                     {stat.description}
                   </p>
+
                 </div>
 
                 <div
@@ -173,12 +295,18 @@ const AdminDashboard = () => {
 
       </div>
 
-      {/* Recent bookings */}
-      <div className="mt-8 rounded-2xl bg-white shadow-sm">
+      {/* =====================================
+          RECENT BOOKINGS
+      ===================================== */}
+
+      <div className="rounded-2xl bg-white shadow-sm">
+
+        {/* Header */}
 
         <div className="flex flex-col gap-3 border-b border-gray-200 p-6 sm:flex-row sm:items-center sm:justify-between">
 
           <div>
+
             <h2 className="text-xl font-bold text-gray-900">
               Recent Booking Requests
             </h2>
@@ -186,6 +314,7 @@ const AdminDashboard = () => {
             <p className="mt-1 text-sm text-gray-500">
               Latest booking activity from users.
             </p>
+
           </div>
 
           <ClipboardList
@@ -195,7 +324,10 @@ const AdminDashboard = () => {
 
         </div>
 
+        {/* Empty State */}
+
         {recentBookings.length === 0 ? (
+
           <div className="p-10 text-center">
 
             <ClipboardList
@@ -208,57 +340,81 @@ const AdminDashboard = () => {
             </p>
 
           </div>
+
         ) : (
+
+          /* Booking List */
+
           <div className="divide-y divide-gray-100">
 
             {recentBookings.map((booking) => (
+
               <div
                 key={booking.id}
                 className="flex flex-col gap-4 p-6 transition hover:bg-gray-50 md:flex-row md:items-center md:justify-between"
               >
 
+                {/* Booking Information */}
+
                 <div className="min-w-0">
 
                   <h3 className="truncate font-semibold text-gray-900">
-                    {booking.eventTitle}
+                    {booking.eventTitle ||
+                      "Untitled Event"}
                   </h3>
 
                   <p className="mt-1 text-sm text-gray-500">
-                    {booking.auditoriumName}
+                    {booking.auditoriumName ||
+                      "Venue not provided"}
                   </p>
 
                   <div className="mt-2 flex flex-wrap gap-4 text-xs text-gray-500">
 
+                    {/* Date */}
+
                     <span className="flex items-center gap-1">
                       <CalendarDays size={14} />
-                      {booking.date}
+
+                      {booking.date ||
+                        "Date not provided"}
                     </span>
+
+                    {/* Time */}
 
                     <span>
                       {booking.timeSlot ||
-                        `${booking.startTime} - ${booking.endTime}`}
+                        `${booking.startTime || ""} - ${
+                          booking.endTime || ""
+                        }`}
                     </span>
 
+                    {/* User */}
+
                     <span>
-                      {booking.userName}
+                      {booking.userName ||
+                        "Unknown user"}
                     </span>
 
                   </div>
 
                 </div>
 
+                {/* Status */}
+
                 <span
                   className={`w-fit rounded-full px-3 py-1 text-xs font-semibold ${getStatusStyle(
                     booking.status
                   )}`}
                 >
-                  {booking.status}
+                  {booking.status || "Unknown"}
                 </span>
 
               </div>
+
             ))}
 
           </div>
+
         )}
 
       </div>
@@ -268,4 +424,3 @@ const AdminDashboard = () => {
 };
 
 export default AdminDashboard;
-

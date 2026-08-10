@@ -20,11 +20,29 @@ const auditoriumData = [
   {
     id: 3,
     name: "Central Field",
-    capacity: 2000,
+    capacity: 10000,
     location: "Central Field,SUST",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr-wcroWvnf8TOpDVDP0VoAnS9GQvdJ889KG-ioTbUlxlSkFWg69pzdT1h&s=10",
     facilities: ["Play Ground"],
-    availability: "Booked",
+    availability: "Available",
+  },
+  {
+    id: 4,
+    name: "Handball Ground",
+    capacity: 5000,
+    location: "New Food Court,SUST",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7n79vFlcp3aBJeJ_YrNJ3uNb3BHn13YweHlDYv-sbVhMDJj76oP_8ERGw&s=10",
+    facilities: ["Play Ground"],
+    availability: "Available",
+  },
+  {
+    id: 5,
+    name: "Basketball Ground",
+    capacity: 2000,
+    location: "UC,SUST",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJYM2cPCHy5FdzrWYuKzRluSVKFfP-UKb8IzMUxb0f-g&s=10",
+    facilities: ["Play Ground"],
+    availability: "Available",
   },
 ];
 

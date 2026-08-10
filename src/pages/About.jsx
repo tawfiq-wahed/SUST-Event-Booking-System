@@ -24,7 +24,7 @@ const About = () => {
           </span>
 
           <h1 className="mt-4 text-4xl font-bold text-green-800 md:text-5xl">
-            University Auditorium & Event Management System
+             SUST Auditorium & Ground Booking System
           </h1>
 
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-gray-700">
@@ -69,7 +69,7 @@ const About = () => {
               <div className="mt-8">
                 <Link to="/venues">
                   <Button variant="primary" className="ml-0">
-                    Explore Auditoriums
+                    Explore Auditoriums & Grounds
                   </Button>
                 </Link>
               </div>
@@ -359,7 +359,7 @@ const About = () => {
                 variant="primary"
                 className="ml-0 bg-green-800 !text-white"
               >
-                Explore Auditoriums
+                Explore Auditoriums and Ground
               </Button>
             </Link>
 

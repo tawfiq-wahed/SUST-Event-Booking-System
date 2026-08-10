@@ -1,6 +1,10 @@
-
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import {
+  Link,
+  useNavigate,
+  useParams,
+} from "react-router-dom";
+
 import {
   FaCalendarAlt,
   FaClock,
@@ -11,16 +15,21 @@ import {
   FaEnvelope,
   FaIdCard,
   FaBuilding,
+  FaTag,
 } from "react-icons/fa";
 
 const BookingDetails = () => {
   const { bookingId } = useParams();
   const navigate = useNavigate();
 
-  const [booking, setBooking] = useState(null);
+  const [booking, setBooking] =
+    useState(null);
+
+  // =====================================================
+  // LOAD BOOKING
+  // =====================================================
 
   useEffect(() => {
-    // Check login
     const currentUser = JSON.parse(
       localStorage.getItem("currentUser")
     );
@@ -30,22 +39,32 @@ const BookingDetails = () => {
       return;
     }
 
-    // Get bookings
     const bookings =
-      JSON.parse(localStorage.getItem("bookings")) || [];
+      JSON.parse(
+        localStorage.getItem("bookings")
+      ) || [];
 
-    // Find booking belonging to current user
-    const foundBooking = bookings.find(
-      (item) =>
-        item.id === Number(bookingId) &&
-        item.userId === currentUser.id
+    const foundBooking =
+      bookings.find(
+        (item) =>
+          Number(item.id) ===
+            Number(bookingId) &&
+          String(item.userId) ===
+            String(currentUser.id)
+      );
+
+    setBooking(
+      foundBooking || null
     );
-
-    setBooking(foundBooking || null);
   }, [bookingId, navigate]);
 
-  // Status style
-  const getStatusStyle = (status) => {
+  // =====================================================
+  // STATUS STYLE
+  // =====================================================
+
+  const getStatusStyle = (
+    status
+  ) => {
     switch (status) {
       case "Approved":
         return "bg-green-100 text-green-700";
@@ -64,11 +83,83 @@ const BookingDetails = () => {
     }
   };
 
-  // Booking not found
+  // =====================================================
+  // CANCEL
+  // =====================================================
+
+  const handleCancelBooking = () => {
+    if (!booking) return;
+
+    if (
+      booking.status !==
+      "Pending"
+    ) {
+      return;
+    }
+
+    const confirmed =
+      window.confirm(
+        "Are you sure you want to cancel this booking request?"
+      );
+
+    if (!confirmed) return;
+
+    const bookings =
+      JSON.parse(
+        localStorage.getItem("bookings")
+      ) || [];
+
+    const updatedBookings =
+      bookings.map((item) => {
+
+        if (
+          Number(item.id) ===
+          Number(booking.id)
+        ) {
+          return {
+            ...item,
+            status: "Cancelled",
+            updatedAt:
+              new Date().toISOString(),
+          };
+        }
+
+        return item;
+      });
+
+    localStorage.setItem(
+      "bookings",
+      JSON.stringify(
+        updatedBookings
+      )
+    );
+
+    window.dispatchEvent(
+      new Event("bookingsUpdated")
+    );
+
+    const updatedBooking =
+      updatedBookings.find(
+        (item) =>
+          Number(item.id) ===
+          Number(booking.id)
+      );
+
+    setBooking(
+      updatedBooking || null
+    );
+  };
+
+  // =====================================================
+  // NOT FOUND
+  // =====================================================
+
   if (!booking) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-white px-6">
+
         <div className="text-center">
+
           <h1 className="text-3xl font-bold text-green-800">
             Booking Not Found
           </h1>
@@ -84,16 +175,24 @@ const BookingDetails = () => {
             <FaArrowLeft />
             Back to My Bookings
           </Link>
+
         </div>
+
       </main>
     );
   }
 
+  // =====================================================
+  // UI
+  // =====================================================
+
   return (
     <main className="min-h-screen bg-[#f7f8f6] py-12">
+
       <div className="mx-auto max-w-5xl px-6">
 
-        {/* Back */}
+        {/* BACK */}
+
         <Link
           to="/my-bookings"
           className="inline-flex items-center gap-2 text-sm font-medium text-green-800 hover:underline"
@@ -102,9 +201,12 @@ const BookingDetails = () => {
           Back to My Bookings
         </Link>
 
-        {/* Header */}
+        {/* HEADER */}
+
         <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+
           <div>
+
             <p className="text-sm font-semibold uppercase tracking-wide text-green-700">
               Booking Information
             </p>
@@ -116,9 +218,9 @@ const BookingDetails = () => {
             <p className="mt-2 text-gray-600">
               Complete information about your venue booking request.
             </p>
+
           </div>
 
-          {/* Status */}
           <span
             className={`w-fit rounded-full px-5 py-2 text-sm font-semibold ${getStatusStyle(
               booking.status
@@ -126,13 +228,19 @@ const BookingDetails = () => {
           >
             {booking.status}
           </span>
+
         </div>
 
-        {/* Main Card */}
+        {/* MAIN CARD */}
+
         <div className="mt-10 overflow-hidden rounded-3xl bg-white shadow-sm">
 
-          {/* Event Header */}
+          {/* ================================================= */}
+          {/* EVENT */}
+          {/* ================================================= */}
+
           <div className="border-b border-gray-200 p-8">
+
             <p className="text-sm font-medium text-gray-500">
               Event
             </p>
@@ -140,10 +248,57 @@ const BookingDetails = () => {
             <h2 className="mt-2 text-3xl font-bold text-gray-900">
               {booking.eventTitle}
             </h2>
+
+            <div className="mt-4 flex flex-wrap gap-3">
+
+              <span className="rounded-full bg-blue-100 px-3 py-1 text-sm font-medium text-green-800">
+                {booking.category ||
+                  "Campus Event"}
+              </span>
+
+              <span className="rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-700">
+                Organizer:{" "}
+                {booking.organizer ||
+                  "Not provided"}
+              </span>
+
+            </div>
+
           </div>
 
-          {/* Auditorium */}
+          {/* ================================================= */}
+          {/* POSTER */}
+          {/* ================================================= */}
+
           <div className="border-b border-gray-200 p-8">
+
+            <h3 className="text-lg font-semibold text-gray-900">
+              Event Poster
+            </h3>
+
+            <img
+              src={
+                booking.poster ||
+                booking.auditoriumImage
+              }
+              alt={booking.eventTitle}
+              className="mt-5 h-64 w-full rounded-2xl object-cover"
+            />
+
+            <p className="mt-3 text-xs text-gray-500">
+              {booking.hasCustomPoster
+                ? `Uploaded poster: ${booking.posterName}`
+                : "Venue image is being used because no poster was uploaded."}
+            </p>
+
+          </div>
+
+          {/* ================================================= */}
+          {/* VENUE */}
+          {/* ================================================= */}
+
+          <div className="border-b border-gray-200 p-8">
+
             <div className="flex items-start gap-4">
 
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-green-50">
@@ -151,6 +306,7 @@ const BookingDetails = () => {
               </div>
 
               <div>
+
                 <p className="text-sm text-gray-500">
                   Venue
                 </p>
@@ -160,23 +316,32 @@ const BookingDetails = () => {
                 </h3>
 
                 <p className="mt-1 text-sm text-gray-500">
-                  {booking.auditoriumLocation || "Location not provided"}
+                  {booking.auditoriumLocation ||
+                    "Location not provided"}
                 </p>
+
               </div>
 
             </div>
+
           </div>
 
-          {/* Booking Information */}
+          {/* ================================================= */}
+          {/* BOOKING INFORMATION */}
+          {/* ================================================= */}
+
           <div className="grid gap-6 border-b border-gray-200 p-8 sm:grid-cols-2">
 
-            {/* Date */}
+            {/* DATE */}
+
             <div className="flex items-center gap-4">
+
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-green-50">
                 <FaCalendarAlt className="text-green-800" />
               </div>
 
               <div>
+
                 <p className="text-xs text-gray-500">
                   Event Date
                 </p>
@@ -184,16 +349,21 @@ const BookingDetails = () => {
                 <p className="mt-1 font-semibold text-gray-800">
                   {booking.date}
                 </p>
+
               </div>
+
             </div>
 
-            {/* Time */}
+            {/* TIME */}
+
             <div className="flex items-center gap-4">
+
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-green-50">
                 <FaClock className="text-green-800" />
               </div>
 
               <div>
+
                 <p className="text-xs text-gray-500">
                   Time
                 </p>
@@ -202,16 +372,21 @@ const BookingDetails = () => {
                   {booking.timeSlot ||
                     `${booking.startTime} - ${booking.endTime}`}
                 </p>
+
               </div>
+
             </div>
 
-            {/* Attendees */}
+            {/* ATTENDEES */}
+
             <div className="flex items-center gap-4">
+
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-green-50">
                 <FaUsers className="text-green-800" />
               </div>
 
               <div>
+
                 <p className="text-xs text-gray-500">
                   Expected Attendees
                 </p>
@@ -219,16 +394,21 @@ const BookingDetails = () => {
                 <p className="mt-1 font-semibold text-gray-800">
                   {booking.attendees} people
                 </p>
+
               </div>
+
             </div>
 
-            {/* Location */}
+            {/* LOCATION */}
+
             <div className="flex items-center gap-4">
+
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-green-50">
                 <FaMapMarkerAlt className="text-green-800" />
               </div>
 
               <div>
+
                 <p className="text-xs text-gray-500">
                   Location
                 </p>
@@ -238,23 +418,34 @@ const BookingDetails = () => {
                     booking.auditoriumName ||
                     "Not provided"}
                 </p>
+
               </div>
+
             </div>
 
           </div>
 
-          {/* Purpose */}
+          {/* ================================================= */}
+          {/* PURPOSE */}
+          {/* ================================================= */}
+
           <div className="border-b border-gray-200 p-8">
+
             <h3 className="text-sm font-semibold text-gray-900">
-              Event Purpose
+              Event Description / Purpose
             </h3>
 
             <p className="mt-3 leading-7 text-gray-600">
-              {booking.purpose}
+              {booking.purpose ||
+                "No purpose provided."}
             </p>
+
           </div>
 
-          {/* Applicant Information */}
+          {/* ================================================= */}
+          {/* APPLICANT */}
+          {/* ================================================= */}
+
           <div className="border-b border-gray-200 p-8">
 
             <h3 className="text-lg font-semibold text-gray-900">
@@ -263,26 +454,31 @@ const BookingDetails = () => {
 
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
 
-              {/* Name */}
               <div className="flex items-center gap-3">
+
                 <FaUser className="text-green-800" />
 
                 <div>
+
                   <p className="text-xs text-gray-500">
                     Full Name
                   </p>
 
                   <p className="mt-1 font-medium text-gray-800">
-                    {booking.userName}
+                    {booking.userName ||
+                      "Not provided"}
                   </p>
+
                 </div>
+
               </div>
 
-              {/* Registration Number */}
               <div className="flex items-center gap-3">
+
                 <FaIdCard className="text-green-800" />
 
                 <div>
+
                   <p className="text-xs text-gray-500">
                     Student Registration Number
                   </p>
@@ -291,14 +487,17 @@ const BookingDetails = () => {
                     {booking.userRegistrationNumber ||
                       "Not provided"}
                   </p>
+
                 </div>
+
               </div>
 
-              {/* Department & Batch */}
               <div className="flex items-center gap-3">
+
                 <FaBuilding className="text-green-800" />
 
                 <div>
+
                   <p className="text-xs text-gray-500">
                     Department & Batch
                   </p>
@@ -313,49 +512,38 @@ const BookingDetails = () => {
                       : booking.userBatch ||
                         "Not provided"}
                   </p>
+
                 </div>
+
               </div>
 
-              {/* Email */}
               <div className="flex items-center gap-3">
+
                 <FaEnvelope className="text-green-800" />
 
                 <div>
+
                   <p className="text-xs text-gray-500">
                     Email
                   </p>
 
                   <p className="mt-1 font-medium text-gray-800">
-                    {booking.userEmail}
+                    {booking.userEmail ||
+                      "Not provided"}
                   </p>
+
                 </div>
+
               </div>
 
             </div>
-          </div>
-
-          {/* Event Poster */}
-          <div className="border-b border-gray-200 p-8">
-
-            <h3 className="text-lg font-semibold text-gray-900">
-              Event Poster
-            </h3>
-
-            {booking.posterName ? (
-              <div className="mt-4 rounded-xl bg-gray-50 p-4">
-                <p className="text-sm text-gray-700">
-                  {booking.posterName}
-                </p>
-              </div>
-            ) : (
-              <p className="mt-3 text-sm text-gray-500">
-                No poster uploaded.
-              </p>
-            )}
 
           </div>
 
-          {/* Request Information */}
+          {/* ================================================= */}
+          {/* REQUEST INFORMATION */}
+          {/* ================================================= */}
+
           <div className="p-8">
 
             <h3 className="text-lg font-semibold text-gray-900">
@@ -367,6 +555,7 @@ const BookingDetails = () => {
               <div className="flex flex-col gap-4 text-sm sm:flex-row sm:items-center sm:justify-between">
 
                 <div>
+
                   <p className="text-gray-500">
                     Request Status
                   </p>
@@ -378,9 +567,11 @@ const BookingDetails = () => {
                   >
                     {booking.status}
                   </span>
+
                 </div>
 
                 <div>
+
                   <p className="text-gray-500">
                     Submitted
                   </p>
@@ -392,35 +583,63 @@ const BookingDetails = () => {
                         ).toLocaleString()
                       : "Not available"}
                   </p>
+
                 </div>
 
               </div>
 
             </div>
 
-            {/* Cancellation Notice */}
-            {booking.status === "Cancelled" && (
+            {/* CANCELLED */}
+
+            {booking.status ===
+              "Cancelled" && (
               <div className="mt-4 rounded-xl bg-gray-100 px-4 py-3 text-sm font-medium text-gray-600">
                 This booking request has been cancelled.
               </div>
             )}
 
-            {booking.status === "Rejected" && (
+            {/* REJECTED */}
+
+            {booking.status ===
+              "Rejected" && (
               <div className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
                 This booking request was rejected by the administrator.
               </div>
             )}
 
-            {booking.status === "Approved" && (
+            {/* APPROVED */}
+
+            {booking.status ===
+              "Approved" && (
               <div className="mt-4 rounded-xl bg-green-50 px-4 py-3 text-sm font-medium text-green-700">
-                Your booking has been approved by the administrator.
+                Your booking has been approved by the administrator and is now listed as an upcoming event.
               </div>
             )}
 
-            {booking.status === "Pending" && (
-              <div className="mt-4 rounded-xl bg-yellow-50 px-4 py-3 text-sm font-medium text-yellow-700">
-                Your booking request is waiting for administrator approval.
-              </div>
+            {/* PENDING */}
+
+            {booking.status ===
+              "Pending" && (
+              <>
+                <div className="mt-4 rounded-xl bg-yellow-50 px-4 py-3 text-sm font-medium text-yellow-700">
+                  Your booking request is waiting for administrator approval.
+                </div>
+
+                <div className="mt-6 flex justify-end">
+
+                  <button
+                    type="button"
+                    onClick={
+                      handleCancelBooking
+                    }
+                    className="rounded-xl bg-red-50 px-5 py-2.5 text-sm font-semibold text-red-700 transition hover:bg-red-100"
+                  >
+                    Cancel Booking Request
+                  </button>
+
+                </div>
+              </>
             )}
 
           </div>
@@ -428,6 +647,7 @@ const BookingDetails = () => {
         </div>
 
       </div>
+
     </main>
   );
 };

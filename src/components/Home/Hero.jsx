@@ -15,7 +15,7 @@ const Hero = () => {
           <h1 className="text-5xl md:text-6xl font-bold leading-tight text-black">
             University <span className="text-green-800">Auditorium &</span>
             <br />
-            <span className="text-green-800">Event</span> Management System
+            <span className="text-green-800"> Ground  </span> Booking System
           </h1>
 
           <p className="mt-6 text-lg text-gray-900">
@@ -28,7 +28,7 @@ const Hero = () => {
 
             <Link to="/venues">
               <Button variant="primary">
-                Book Auditorium
+                Book Auditorium & Ground
               </Button>
             </Link>
 

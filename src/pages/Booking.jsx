@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import {
@@ -49,17 +48,17 @@ const Booking = () => {
   const { auditoriumId } = useParams();
   const navigate = useNavigate();
 
-  // --------------------------------------------------
-  // Auditorium
-  // --------------------------------------------------
+  // =========================================================
+  // AUDITORIUM
+  // =========================================================
 
   const auditorium = auditoriumData.find(
     (item) => item.id === Number(auditoriumId)
   );
 
-  // --------------------------------------------------
-  // State
-  // --------------------------------------------------
+  // =========================================================
+  // STATE
+  // =========================================================
 
   const [currentUser, setCurrentUser] = useState(null);
 
@@ -69,22 +68,24 @@ const Booking = () => {
     new Date()
   );
 
-  const [selectedSlot, setSelectedSlot] = useState(null);
+  const [selectedSlots, setSelectedSlots] = useState([]);
 
   const [formData, setFormData] = useState({
     eventTitle: "",
+    organizer: "",
     attendees: "",
     purpose: "",
     poster: null,
+    category: "Campus Event",
   });
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // --------------------------------------------------
-  // Get today's date
-  // --------------------------------------------------
+  // =========================================================
+  // TODAY
+  // =========================================================
 
   const getToday = () => {
     const today = new Date();
@@ -102,14 +103,20 @@ const Booking = () => {
     return `${year}-${month}-${day}`;
   };
 
-  // --------------------------------------------------
-  // Load current user
-  // --------------------------------------------------
+  // =========================================================
+  // LOAD CURRENT USER
+  // =========================================================
 
   useEffect(() => {
-    const storedUser = JSON.parse(
-      localStorage.getItem("currentUser")
-    );
+    let storedUser = null;
+
+    try {
+      storedUser = JSON.parse(
+        localStorage.getItem("currentUser")
+      );
+    } catch {
+      storedUser = null;
+    }
 
     if (!storedUser) {
       navigate("/login");
@@ -120,9 +127,9 @@ const Booking = () => {
     setSelectedDate(getToday());
   }, [navigate]);
 
-  // --------------------------------------------------
-  // Date helpers
-  // --------------------------------------------------
+  // =========================================================
+  // DATE HELPERS
+  // =========================================================
 
   const formatDate = (date) => {
     const year = date.getFullYear();
@@ -146,9 +153,9 @@ const Booking = () => {
     }
   );
 
-  // --------------------------------------------------
-  // Calendar days
-  // --------------------------------------------------
+  // =========================================================
+  // CALENDAR DAYS
+  // =========================================================
 
   const calendarDays = useMemo(() => {
     const year = currentMonth.getFullYear();
@@ -168,12 +175,10 @@ const Booking = () => {
 
     const days = [];
 
-    // Empty spaces
     for (let i = 0; i < firstDay; i++) {
       days.push(null);
     }
 
-    // Days
     for (
       let day = 1;
       day <= daysInMonth;
@@ -187,9 +192,9 @@ const Booking = () => {
     return days;
   }, [currentMonth]);
 
-  // --------------------------------------------------
-  // Calendar navigation
-  // --------------------------------------------------
+  // =========================================================
+  // CALENDAR NAVIGATION
+  // =========================================================
 
   const previousMonth = () => {
     setCurrentMonth(
@@ -211,9 +216,9 @@ const Booking = () => {
     );
   };
 
-  // --------------------------------------------------
-  // Past date
-  // --------------------------------------------------
+  // =========================================================
+  // PAST DATE
+  // =========================================================
 
   const isPastDate = (date) => {
     if (!date) return false;
@@ -221,9 +226,9 @@ const Booking = () => {
     return formatDate(date) < getToday();
   };
 
-  // --------------------------------------------------
-  // Choose date
-  // --------------------------------------------------
+  // =========================================================
+  // CHOOSE DATE
+  // =========================================================
 
   const chooseDate = (date) => {
     if (!date || isPastDate(date)) {
@@ -233,26 +238,30 @@ const Booking = () => {
     const formattedDate = formatDate(date);
 
     setSelectedDate(formattedDate);
-    setSelectedSlot(null);
+    setSelectedSlots([]);
     setError("");
     setSuccess("");
   };
 
-  // --------------------------------------------------
-  // Get bookings
-  // --------------------------------------------------
+  // =========================================================
+  // GET BOOKINGS
+  // =========================================================
 
   const getBookings = () => {
-    return (
-      JSON.parse(
-        localStorage.getItem("bookings")
-      ) || []
-    );
+    try {
+      return (
+        JSON.parse(
+          localStorage.getItem("bookings")
+        ) || []
+      );
+    } catch {
+      return [];
+    }
   };
 
-  // --------------------------------------------------
-  // Time overlap
-  // --------------------------------------------------
+  // =========================================================
+  // TIME OVERLAP
+  // =========================================================
 
   const isTimeOverlapping = (
     start1,
@@ -266,29 +275,27 @@ const Booking = () => {
     );
   };
 
-  // --------------------------------------------------
-  // Get slot status
-  // --------------------------------------------------
+  // =========================================================
+  // SLOT STATUS
+  // =========================================================
 
   const getSlotStatus = (slot) => {
-    if (!selectedDate) {
+    if (!selectedDate || !auditorium) {
       return "available";
     }
 
     const bookings = getBookings();
 
-    // Only bookings for this auditorium/date
-    // and not rejected/cancelled
-    const activeBookings = bookings.filter(
-      (booking) =>
-        Number(booking.auditoriumId) ===
-          Number(auditorium.id) &&
-        booking.date === selectedDate &&
-        booking.status !== "Rejected" &&
-        booking.status !== "Cancelled"
-    );
+    const activeBookings =
+      bookings.filter(
+        (booking) =>
+          Number(booking.auditoriumId) ===
+            Number(auditorium.id) &&
+          booking.date === selectedDate &&
+          booking.status !== "Rejected" &&
+          booking.status !== "Cancelled"
+      );
 
-    // Approved booking has highest priority
     const hasApprovedBooking =
       activeBookings.some(
         (booking) =>
@@ -305,7 +312,6 @@ const Booking = () => {
       return "booked";
     }
 
-    // Pending request
     const hasPendingRequest =
       activeBookings.some(
         (booking) =>
@@ -325,9 +331,9 @@ const Booking = () => {
     return "available";
   };
 
-  // --------------------------------------------------
-  // Select slot
-  // --------------------------------------------------
+  // =========================================================
+  // SELECT / UNSELECT SLOTS
+  // =========================================================
 
   const chooseSlot = (slot) => {
     const status = getSlotStatus(slot);
@@ -336,14 +342,67 @@ const Booking = () => {
       return;
     }
 
-    setSelectedSlot(slot);
+    const alreadySelected =
+      selectedSlots.some(
+        (item) =>
+          item.start === slot.start &&
+          item.end === slot.end
+      );
+
+    if (alreadySelected) {
+      setSelectedSlots((prev) =>
+        prev.filter(
+          (item) =>
+            item.start !== slot.start ||
+            item.end !== slot.end
+        )
+      );
+    } else {
+      setSelectedSlots((prev) =>
+        [...prev, slot].sort(
+          (a, b) =>
+            a.start.localeCompare(b.start)
+        )
+      );
+    }
+
     setError("");
     setSuccess("");
   };
 
-  // --------------------------------------------------
-  // Handle input
-  // --------------------------------------------------
+  // =========================================================
+  // SELECTED SLOT SUMMARY
+  // =========================================================
+
+  const selectedSlotSummary = useMemo(() => {
+    if (!selectedSlots.length) {
+      return null;
+    }
+
+    const sortedSlots = [...selectedSlots].sort(
+      (a, b) =>
+        a.start.localeCompare(b.start)
+    );
+
+    return {
+      startTime: sortedSlots[0].start,
+
+      endTime:
+        sortedSlots[
+          sortedSlots.length - 1
+        ].end,
+
+      label: sortedSlots
+        .map((slot) => slot.label)
+        .join(" + "),
+
+      slots: sortedSlots,
+    };
+  }, [selectedSlots]);
+
+  // =========================================================
+  // HANDLE INPUT
+  // =========================================================
 
   const handleChange = (e) => {
     const {
@@ -363,9 +422,9 @@ const Booking = () => {
     setSuccess("");
   };
 
-  // --------------------------------------------------
-  // Submit booking
-  // --------------------------------------------------
+  // =========================================================
+  // SUBMIT BOOKING
+  // =========================================================
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -373,13 +432,11 @@ const Booking = () => {
     setError("");
     setSuccess("");
 
-    // Login check
     if (!currentUser) {
       navigate("/login");
       return;
     }
 
-    // Date
     if (!selectedDate) {
       setError(
         "Please select a booking date."
@@ -387,31 +444,39 @@ const Booking = () => {
       return;
     }
 
-    // Slot
-    if (!selectedSlot) {
+    if (!selectedSlots.length) {
       setError(
-        "Please select an available time slot."
+        "Please select at least one available time slot."
       );
       return;
     }
 
-    // Check slot again
-    const currentStatus =
-      getSlotStatus(selectedSlot);
+    const unavailableSlot =
+      selectedSlots.find(
+        (slot) =>
+          getSlotStatus(slot) !==
+          "available"
+      );
 
-    if (currentStatus !== "available") {
-      setSelectedSlot(null);
+    if (unavailableSlot) {
+      setSelectedSlots((prev) =>
+        prev.filter(
+          (slot) =>
+            getSlotStatus(slot) ===
+            "available"
+        )
+      );
 
       setError(
-        "This time slot is no longer available. Please select another slot."
+        "One of your selected time slots is no longer available. Please select again."
       );
 
       return;
     }
 
-    // Required fields
     if (
       !formData.eventTitle.trim() ||
+      !formData.organizer.trim() ||
       !formData.attendees ||
       !formData.purpose.trim()
     ) {
@@ -421,7 +486,6 @@ const Booking = () => {
       return;
     }
 
-    // Attendee count
     const attendeeCount =
       Number(formData.attendees);
 
@@ -432,7 +496,6 @@ const Booking = () => {
       return;
     }
 
-    // Capacity
     if (
       attendeeCount >
       auditorium.capacity
@@ -443,15 +506,20 @@ const Booking = () => {
       return;
     }
 
-    // Existing bookings
+    // =======================================================
+    // EXISTING BOOKINGS
+    // =======================================================
+
     const existingBookings =
       getBookings();
 
-    // Final conflict check
+    // =======================================================
+    // FINAL CONFLICT CHECK
+    // =======================================================
+
     const conflict =
       existingBookings.some(
         (booking) => {
-          // Different auditorium
           if (
             Number(booking.auditoriumId) !==
             Number(auditorium.id)
@@ -459,7 +527,6 @@ const Booking = () => {
             return false;
           }
 
-          // Different date
           if (
             booking.date !==
             selectedDate
@@ -467,7 +534,6 @@ const Booking = () => {
             return false;
           }
 
-          // Rejected/cancelled don't block
           if (
             booking.status ===
               "Rejected" ||
@@ -477,21 +543,23 @@ const Booking = () => {
             return false;
           }
 
-          // Check overlap
-          return isTimeOverlapping(
-            selectedSlot.start,
-            selectedSlot.end,
-            booking.startTime,
-            booking.endTime
+          return selectedSlots.some(
+            (slot) =>
+              isTimeOverlapping(
+                slot.start,
+                slot.end,
+                booking.startTime,
+                booking.endTime
+              )
           );
         }
       );
 
     if (conflict) {
-      setSelectedSlot(null);
+      setSelectedSlots([]);
 
       setError(
-        "Someone has already requested or booked this time slot. Please select another slot."
+        "Someone has already requested or booked one of your selected time slots. Please select another slot."
       );
 
       return;
@@ -499,39 +567,36 @@ const Booking = () => {
 
     setIsSubmitting(true);
 
-    // --------------------------------------------------
-    // New booking
-    // --------------------------------------------------
+    // =======================================================
+    // NEW BOOKING
+    // =======================================================
 
     const newBooking = {
       id: Date.now(),
 
-      // User
+      // USER
       userId: currentUser.id,
 
       userName:
-        currentUser.name,
+        currentUser.name || "",
 
       userRegistrationNumber:
         currentUser.registrationNumber ||
         "",
 
       userEmail:
-        currentUser.email,
+        currentUser.email || "",
 
       userDepartment:
-        currentUser.department ||
-        "",
+        currentUser.department || "",
 
       userBatch:
-        currentUser.batch ||
-        "",
+        currentUser.batch || "",
 
       userRole:
-        currentUser.role ||
-        "student",
+        currentUser.role || "student",
 
-      // Auditorium
+      // AUDITORIUM
       auditoriumId:
         auditorium.id,
 
@@ -544,20 +609,39 @@ const Booking = () => {
       auditoriumCapacity:
         auditorium.capacity,
 
-      // Event
+      auditoriumImage:
+        auditorium.image || null,
+
+      // EVENT
       eventTitle:
         formData.eventTitle.trim(),
 
-      date: selectedDate,
+      organizer:
+        formData.organizer.trim(),
+
+      category:
+        formData.category || "Campus Event",
+
+      date:
+        selectedDate,
 
       startTime:
-        selectedSlot.start,
+        selectedSlotSummary.startTime,
 
       endTime:
-        selectedSlot.end,
+        selectedSlotSummary.endTime,
 
       timeSlot:
-        selectedSlot.label,
+        selectedSlotSummary.label,
+
+      selectedSlots:
+        selectedSlotSummary.slots.map(
+          (slot) => ({
+            start: slot.start,
+            end: slot.end,
+            label: slot.label,
+          })
+        ),
 
       attendees:
         attendeeCount,
@@ -565,13 +649,25 @@ const Booking = () => {
       purpose:
         formData.purpose.trim(),
 
+      // POSTER
       posterName:
         formData.poster
           ? formData.poster.name
           : null,
 
-      // Status
+      posterUrl: null,
+
+      // Venue image fallback
+      venuePoster:
+        auditorium.image || null,
+
+      // STATUS
       status: "Pending",
+
+      // EVENT
+      eventCreated: false,
+
+      eventId: null,
 
       createdAt:
         new Date().toISOString(),
@@ -586,24 +682,29 @@ const Booking = () => {
         ])
       );
 
+      window.dispatchEvent(
+        new Event("bookingsUpdated")
+      );
+
       setSuccess(
         "Booking request submitted successfully!"
       );
 
-      setSelectedSlot(null);
+      setSelectedSlots([]);
 
       setFormData({
         eventTitle: "",
+        organizer: "",
         attendees: "",
         purpose: "",
         poster: null,
+        category: "Campus Event",
       });
 
-      // Redirect
       setTimeout(() => {
         navigate("/my-bookings");
       }, 1200);
-    } catch (error) {
+    } catch {
       setError(
         "Something went wrong while submitting your booking request."
       );
@@ -612,16 +713,14 @@ const Booking = () => {
     }
   };
 
-  // --------------------------------------------------
-  // Auditorium not found
-  // --------------------------------------------------
+  // =========================================================
+  // AUDITORIUM NOT FOUND
+  // =========================================================
 
   if (!auditorium) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-white px-6">
-
         <div className="text-center">
-
           <h1 className="text-3xl font-bold text-green-800">
             Auditorium Not Found
           </h1>
@@ -637,23 +736,20 @@ const Booking = () => {
           >
             Back to Venues
           </Link>
-
         </div>
-
       </main>
     );
   }
 
-  // --------------------------------------------------
+  // =========================================================
   // UI
-  // --------------------------------------------------
+  // =========================================================
 
   return (
     <main className="min-h-screen bg-white py-12">
 
       <div className="mx-auto max-w-6xl px-6">
 
-        {/* Back */}
         <Link
           to="/venues"
           className="text-sm font-medium text-green-800 hover:underline"
@@ -661,9 +757,7 @@ const Booking = () => {
           ← Back to Venues
         </Link>
 
-        {/* Header */}
         <div className="mb-10 mt-5">
-
           <p className="text-sm font-semibold uppercase tracking-wider text-green-800">
             Venue Booking
           </p>
@@ -673,21 +767,22 @@ const Booking = () => {
           </h1>
 
           <p className="mt-3 max-w-2xl text-gray-700">
-            Select a date and available time slot,
-            then submit your event booking request.
+            Select a date and one or more available
+            time slots, then submit your event
+            booking request.
           </p>
-
         </div>
 
         <div className="grid gap-8 lg:grid-cols-[1fr_1.05fr]">
 
-          {/* ================================================= */}
-          {/* LEFT SIDE */}
-          {/* ================================================= */}
+          {/* =================================================
+              LEFT
+          ================================================= */}
 
           <div className="space-y-6">
 
-            {/* Auditorium */}
+            {/* AUDITORIUM */}
+
             <div className="overflow-hidden rounded-2xl bg-white shadow-lg">
 
               <img
@@ -721,12 +816,9 @@ const Booking = () => {
                 </div>
 
               </div>
-
             </div>
 
-            {/* ================================================= */}
             {/* CALENDAR */}
-            {/* ================================================= */}
 
             <div className="rounded-2xl bg-white p-6 shadow-lg">
 
@@ -751,13 +843,12 @@ const Booking = () => {
 
               </div>
 
-              {/* Month navigation */}
               <div className="mb-5 flex items-center justify-between">
 
                 <button
                   type="button"
                   onClick={previousMonth}
-                  className="rounded-lg p-2 text-gray-600 transition hover:bg-gray-100 hover:text-green-800"
+                  className="rounded-lg p-2 text-gray-600 hover:bg-gray-100 hover:text-green-800"
                 >
                   <ChevronLeft size={20} />
                 </button>
@@ -769,14 +860,13 @@ const Booking = () => {
                 <button
                   type="button"
                   onClick={nextMonth}
-                  className="rounded-lg p-2 text-gray-600 transition hover:bg-gray-100 hover:text-green-800"
+                  className="rounded-lg p-2 text-gray-600 hover:bg-gray-100 hover:text-green-800"
                 >
                   <ChevronRight size={20} />
                 </button>
 
               </div>
 
-              {/* Weekdays */}
               <div className="mb-2 grid grid-cols-7 text-center text-xs font-semibold text-gray-500">
 
                 {[
@@ -798,7 +888,6 @@ const Booking = () => {
 
               </div>
 
-              {/* Calendar */}
               <div className="grid grid-cols-7 gap-1">
 
                 {calendarDays.map(
@@ -846,14 +935,12 @@ const Booking = () => {
                           }
                         `}
                       >
-
                         {date.getDate()}
 
                         {today &&
                           !selected && (
                             <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-green-800" />
                           )}
-
                       </button>
                     );
                   }
@@ -861,7 +948,6 @@ const Booking = () => {
 
               </div>
 
-              {/* Selected date */}
               <div className="mt-5 rounded-xl bg-green-50 px-4 py-3">
 
                 <p className="text-xs text-gray-500">
@@ -890,9 +976,7 @@ const Booking = () => {
 
             </div>
 
-            {/* ================================================= */}
             {/* TIME SLOTS */}
-            {/* ================================================= */}
 
             <div className="rounded-2xl bg-white p-6 shadow-lg">
 
@@ -903,17 +987,15 @@ const Booking = () => {
                 </h2>
 
                 <p className="mt-1 text-sm text-gray-500">
-                  Availability for the selected date
+                  Select one or more slots for your event.
                 </p>
 
               </div>
 
-              {/* Legend */}
               <div className="mb-5 flex flex-wrap gap-4 text-xs">
 
                 <div className="flex items-center gap-2">
                   <span className="h-3 w-3 rounded-full bg-green-600" />
-
                   <span className="text-gray-600">
                     Available
                   </span>
@@ -921,7 +1003,6 @@ const Booking = () => {
 
                 <div className="flex items-center gap-2">
                   <span className="h-3 w-3 rounded-full bg-yellow-500" />
-
                   <span className="text-gray-600">
                     Requested
                   </span>
@@ -929,7 +1010,6 @@ const Booking = () => {
 
                 <div className="flex items-center gap-2">
                   <span className="h-3 w-3 rounded-full bg-red-500" />
-
                   <span className="text-gray-600">
                     Booked
                   </span>
@@ -937,7 +1017,6 @@ const Booking = () => {
 
               </div>
 
-              {/* Slots */}
               <div className="space-y-3">
 
                 {TIME_SLOTS.map(
@@ -947,10 +1026,13 @@ const Booking = () => {
                       getSlotStatus(slot);
 
                     const selected =
-                      selectedSlot?.start ===
-                        slot.start &&
-                      selectedSlot?.end ===
-                        slot.end;
+                      selectedSlots.some(
+                        (item) =>
+                          item.start ===
+                            slot.start &&
+                          item.end ===
+                            slot.end
+                      );
 
                     return (
                       <button
@@ -958,7 +1040,7 @@ const Booking = () => {
                         type="button"
                         disabled={
                           status !==
-                            "available"
+                          "available"
                         }
                         onClick={() =>
                           chooseSlot(slot)
@@ -1006,7 +1088,9 @@ const Booking = () => {
 
                                 {status ===
                                 "available"
-                                  ? "Available for booking"
+                                  ? selected
+                                    ? "Selected"
+                                    : "Available for booking"
                                   : status ===
                                     "requested"
                                   ? "Someone already requested this slot"
@@ -1018,7 +1102,6 @@ const Booking = () => {
 
                           </div>
 
-                          {/* Selected */}
                           {status ===
                             "available" &&
                             selected && (
@@ -1028,7 +1111,6 @@ const Booking = () => {
                               />
                             )}
 
-                          {/* Requested */}
                           {status ===
                             "requested" && (
                             <CircleAlert
@@ -1037,7 +1119,6 @@ const Booking = () => {
                             />
                           )}
 
-                          {/* Booked */}
                           {status ===
                             "booked" && (
                             <CircleAlert
@@ -1055,20 +1136,43 @@ const Booking = () => {
 
               </div>
 
-              {/* Selected slot */}
               <div className="mt-5 rounded-xl bg-gray-50 p-4">
 
                 <p className="text-xs text-gray-500">
-                  Selected time
+                  Selected time slots
                 </p>
 
-                <p className="mt-1 font-semibold text-green-800">
+                {selectedSlots.length ? (
+                  <div className="mt-2 space-y-1">
 
-                  {selectedSlot
-                    ? selectedSlot.label
-                    : "Please select an available slot"}
+                    {selectedSlots.map(
+                      (slot) => (
+                        <p
+                          key={slot.start}
+                          className="font-semibold text-green-800"
+                        >
+                          {slot.label}
+                        </p>
+                      )
+                    )}
 
-                </p>
+                    <p className="pt-2 text-xs text-gray-500">
+                      Event time:{" "}
+                      {
+                        selectedSlotSummary.startTime
+                      }{" "}
+                      -{" "}
+                      {
+                        selectedSlotSummary.endTime
+                      }
+                    </p>
+
+                  </div>
+                ) : (
+                  <p className="mt-1 font-semibold text-gray-500">
+                    Please select at least one slot
+                  </p>
+                )}
 
               </div>
 
@@ -1076,9 +1180,9 @@ const Booking = () => {
 
           </div>
 
-          {/* ================================================= */}
-          {/* RIGHT SIDE */}
-          {/* ================================================= */}
+          {/* =================================================
+              RIGHT
+          ================================================= */}
 
           <div className="h-fit rounded-2xl bg-white p-7 shadow-lg">
 
@@ -1090,7 +1194,6 @@ const Booking = () => {
               Provide the details of your event.
             </p>
 
-            {/* Requester */}
             {currentUser && (
               <div className="mt-6 rounded-xl bg-gray-50 p-5">
 
@@ -1148,27 +1251,25 @@ const Booking = () => {
               </div>
             )}
 
-            {/* Form */}
             <form
               onSubmit={handleSubmit}
               className="mt-7 space-y-6"
             >
 
-              {/* Error */}
               {error && (
                 <div className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
                   {error}
                 </div>
               )}
 
-              {/* Success */}
               {success && (
                 <div className="rounded-xl bg-green-50 px-4 py-3 text-sm font-medium text-green-700">
                   {success}
                 </div>
               )}
 
-              {/* Event Title */}
+              {/* EVENT TITLE */}
+
               <div>
 
                 <label
@@ -1192,7 +1293,78 @@ const Booking = () => {
 
               </div>
 
-              {/* Attendees */}
+              {/* ORGANIZER */}
+
+              <div>
+
+                <label
+                  htmlFor="organizer"
+                  className="mb-2 block text-sm font-semibold text-gray-700"
+                >
+                  Event Organizer
+                </label>
+
+                <input
+                  id="organizer"
+                  name="organizer"
+                  type="text"
+                  value={
+                    formData.organizer
+                  }
+                  onChange={handleChange}
+                  placeholder="e.g. SUST Software Engineering Club"
+                  className="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-700 outline-none transition focus:border-green-800 focus:ring-1 focus:ring-green-800"
+                />
+
+                <p className="mt-2 text-xs text-gray-500">
+                  Enter the club, organization,
+                  department, or group organizing
+                  the event.
+                </p>
+
+              </div>
+
+              {/* CATEGORY */}
+
+              <div>
+
+                <label
+                  htmlFor="category"
+                  className="mb-2 block text-sm font-semibold text-gray-700"
+                >
+                  Event Category
+                </label>
+
+                <select
+                  id="category"
+                  name="category"
+                  value={
+                    formData.category
+                  }
+                  onChange={handleChange}
+                  className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-700 outline-none transition focus:border-green-800 focus:ring-1 focus:ring-green-800"
+                >
+                  <option value="Campus Event">
+                    Campus Event
+                  </option>
+
+                  <option value="Technology">
+                    Technology
+                  </option>
+
+                  <option value="Workshop">
+                    Workshop
+                  </option>
+
+                  <option value="Career">
+                    Career
+                  </option>
+                </select>
+
+              </div>
+
+              {/* ATTENDEES */}
+
               <div>
 
                 <label
@@ -1225,14 +1397,15 @@ const Booking = () => {
 
               </div>
 
-              {/* Purpose */}
+              {/* PURPOSE */}
+
               <div>
 
                 <label
                   htmlFor="purpose"
                   className="mb-2 block text-sm font-semibold text-gray-700"
                 >
-                  Event Purpose
+                  Event Description / Purpose
                 </label>
 
                 <textarea
@@ -1249,7 +1422,8 @@ const Booking = () => {
 
               </div>
 
-              {/* Poster */}
+              {/* POSTER */}
+
               <div>
 
                 <label
@@ -1271,9 +1445,16 @@ const Booking = () => {
                   className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm text-gray-600"
                 />
 
+                <p className="mt-2 text-xs text-gray-500">
+                  If you don't upload a poster,
+                  the auditorium image will be
+                  used automatically.
+                </p>
+
               </div>
 
-              {/* Summary */}
+              {/* SUMMARY */}
+
               <div className="rounded-xl border border-green-100 bg-green-50 p-5">
 
                 <h3 className="font-semibold text-green-800">
@@ -1283,33 +1464,36 @@ const Booking = () => {
                 <div className="mt-4 space-y-2 text-sm text-gray-700">
 
                   <p>
-                    <strong>
-                      Venue:
-                    </strong>{" "}
+                    <strong>Venue:</strong>{" "}
                     {auditorium.name}
                   </p>
 
                   <p>
-                    <strong>
-                      Date:
-                    </strong>{" "}
+                    <strong>Date:</strong>{" "}
                     {selectedDate ||
                       "Not selected"}
                   </p>
 
                   <p>
-                    <strong>
-                      Time:
-                    </strong>{" "}
-                    {selectedSlot
-                      ? selectedSlot.label
+                    <strong>Time:</strong>{" "}
+                    {selectedSlotSummary
+                      ? `${selectedSlotSummary.startTime} - ${selectedSlotSummary.endTime}`
                       : "Not selected"}
                   </p>
 
                   <p>
-                    <strong>
-                      Attendees:
-                    </strong>{" "}
+                    <strong>Slots:</strong>{" "}
+                    {selectedSlots.length}
+                  </p>
+
+                  <p>
+                    <strong>Organizer:</strong>{" "}
+                    {formData.organizer ||
+                      "Not specified"}
+                  </p>
+
+                  <p>
+                    <strong>Attendees:</strong>{" "}
                     {formData.attendees ||
                       "Not specified"}
                   </p>
@@ -1318,7 +1502,6 @@ const Booking = () => {
 
               </div>
 
-              {/* Submit */}
               <button
                 type="submit"
                 disabled={
@@ -1326,11 +1509,9 @@ const Booking = () => {
                 }
                 className="w-full rounded-full bg-green-800 px-6 py-3 font-semibold text-white transition hover:bg-green-900 disabled:cursor-not-allowed disabled:opacity-60"
               >
-
                 {isSubmitting
                   ? "Submitting Request..."
                   : "Submit Booking Request"}
-
               </button>
 
               <p className="text-center text-xs text-gray-500">
@@ -1352,4 +1533,3 @@ const Booking = () => {
 };
 
 export default Booking;
-
