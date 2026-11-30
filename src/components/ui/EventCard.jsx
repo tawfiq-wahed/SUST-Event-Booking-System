@@ -1,6 +1,9 @@
 import Button from "./buttons";
 import { Link } from "react-router-dom";
 
+const FALLBACK_EVENT_IMAGE =
+  "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80";
+
 const EventCard = ({ event }) => {
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-lg">
@@ -10,9 +13,12 @@ const EventCard = ({ event }) => {
       <div className="h-56 w-full overflow-hidden">
 
         <img
-          src={event.image}
+          src={event.image || FALLBACK_EVENT_IMAGE}
           alt={event.title}
           className="h-full w-full object-cover"
+          onError={(e) => {
+            e.currentTarget.src = FALLBACK_EVENT_IMAGE;
+          }}
         />
 
       </div>

@@ -11,6 +11,9 @@ import {
 
 import eventsData from "../data/eventsData";
 
+const FALLBACK_EVENT_IMAGE =
+  "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80";
+
 const EventDetails = () => {
   const { eventId } = useParams();
 
@@ -258,9 +261,12 @@ const EventDetails = () => {
                 {event.image ? (
 
                   <img
-                    src={event.image}
+                    src={event.image || FALLBACK_EVENT_IMAGE}
                     alt={event.title}
                     className="h-[220px] w-full object-cover sm:h-[280px] md:h-[340px]"
+                    onError={(e) => {
+                      e.currentTarget.src = FALLBACK_EVENT_IMAGE;
+                    }}
                   />
 
                 ) : (
