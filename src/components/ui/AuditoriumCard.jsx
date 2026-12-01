@@ -7,14 +7,7 @@ import {
 
 import { useNavigate } from "react-router-dom";
 import Button from "./buttons";
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import { toMediaUrl } from "../../api/client";
->>>>>>> origin/master
-=======
-import { toMediaUrl } from "../../api/client";
->>>>>>> 94515b4 (full backend)
 
 const AuditoriumCard = ({ auditorium }) => {
   const navigate = useNavigate();
@@ -30,25 +23,10 @@ const AuditoriumCard = ({ auditorium }) => {
 
   const handleBooking = () => {
     // Check logged-in user
-<<<<<<< HEAD
-<<<<<<< HEAD
-    const currentUser = JSON.parse(
-      localStorage.getItem("currentUser")
-    );
-
-    // User must login before booking
-    if (!currentUser) {
-=======
-=======
->>>>>>> 94515b4 (full backend)
     const token = localStorage.getItem("token");
 
     // User must login before booking
     if (!token) {
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
       navigate("/login");
       return;
     }
@@ -64,15 +42,7 @@ const AuditoriumCard = ({ auditorium }) => {
       <div className="relative h-56 overflow-hidden">
 
         <img
-<<<<<<< HEAD
-<<<<<<< HEAD
-          src={image}
-=======
           src={toMediaUrl(image)}
->>>>>>> origin/master
-=======
-          src={toMediaUrl(image)}
->>>>>>> 94515b4 (full backend)
           alt={name}
           className="h-full w-full object-cover transition duration-300 hover:scale-105"
         />

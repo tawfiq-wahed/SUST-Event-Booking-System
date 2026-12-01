@@ -1,13 +1,6 @@
 
 import { useEffect, useMemo, useState } from "react";
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import { fetchAllBookings, fetchUsers, getErrorMessage, setUserStatus } from "../../api/client";
->>>>>>> origin/master
-=======
-import { fetchAllBookings, fetchUsers, getErrorMessage, setUserStatus } from "../../api/client";
->>>>>>> 94515b4 (full backend)
 import {
   Search,
   Users,
@@ -30,36 +23,6 @@ const AdminUsers = () => {
   const [filter, setFilter] = useState("All");
   const [selectedUser, setSelectedUser] = useState(null);
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-  // ---------------------------------------
-  // Load data
-  // ---------------------------------------
-
-  const loadData = () => {
-    const storedUsers =
-      JSON.parse(localStorage.getItem("users")) || [];
-
-    const storedBookings =
-      JSON.parse(localStorage.getItem("bookings")) || [];
-
-    // Give old users an active status
-    const normalizedUsers = storedUsers.map((user) => ({
-      ...user,
-      status: user.status || "active",
-    }));
-
-    setUsers(normalizedUsers);
-    setBookings(storedBookings);
-
-    // Save normalized users
-    localStorage.setItem(
-      "users",
-      JSON.stringify(normalizedUsers)
-    );
-=======
-=======
->>>>>>> 94515b4 (full backend)
   const [error, setError] = useState("");
   const loadData = async () => {
     try {
@@ -68,51 +31,12 @@ const AdminUsers = () => {
       setBookings(storedBookings);
       setError("");
     } catch (err) { setError(getErrorMessage(err)); }
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
   };
 
   useEffect(() => {
     loadData();
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-    // Update when localStorage changes
-    const handleStorageUpdate = () => {
-      loadData();
-    };
-
-    window.addEventListener(
-      "storage",
-      handleStorageUpdate
-    );
-
-    window.addEventListener(
-      "usersUpdated",
-      handleStorageUpdate
-    );
-
-    return () => {
-      window.removeEventListener(
-        "storage",
-        handleStorageUpdate
-      );
-
-      window.removeEventListener(
-        "usersUpdated",
-        handleStorageUpdate
-      );
-    };
-=======
     const timer = window.setInterval(loadData, 20000);
     return () => window.clearInterval(timer);
->>>>>>> origin/master
-=======
-    const timer = window.setInterval(loadData, 20000);
-    return () => window.clearInterval(timer);
->>>>>>> 94515b4 (full backend)
   }, []);
 
   // ---------------------------------------
@@ -153,142 +77,6 @@ const AdminUsers = () => {
     ).length;
   };
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-  // ---------------------------------------
-  // Notification
-  // ---------------------------------------
-
-  const createNotification = (
-    userId,
-    title,
-    message,
-    type = "info"
-  ) => {
-    const notifications =
-      JSON.parse(
-        localStorage.getItem("notifications")
-      ) || [];
-
-    const notification = {
-      id:
-        Date.now() +
-        Math.floor(Math.random() * 1000),
-
-      userId,
-
-      title,
-
-      message,
-
-      type,
-
-      read: false,
-
-      createdAt:
-        new Date().toISOString(),
-    };
-
-    localStorage.setItem(
-      "notifications",
-      JSON.stringify([
-        notification,
-        ...notifications,
-      ])
-    );
-
-    // Notify other components
-    window.dispatchEvent(
-      new Event("notificationsUpdated")
-    );
-  };
-
-  // ---------------------------------------
-  // Change user status
-  // ---------------------------------------
-
-  const changeUserStatus = (
-    userId,
-    newStatus
-  ) => {
-    const currentUsers =
-      JSON.parse(
-        localStorage.getItem("users")
-      ) || [];
-
-    const targetUser =
-      currentUsers.find(
-        (user) => user.id === userId
-      );
-
-    if (!targetUser) {
-      return;
-    }
-
-    const isDeactivating =
-      newStatus === "inactive";
-
-    const actionText =
-      isDeactivating
-        ? "deactivated"
-        : "reactivated";
-
-    const updatedUsers =
-      currentUsers.map((user) =>
-        user.id === userId
-          ? {
-              ...user,
-              status: newStatus,
-              statusUpdatedAt:
-                new Date().toISOString(),
-            }
-          : user
-      );
-
-    // Save users
-    localStorage.setItem(
-      "users",
-      JSON.stringify(updatedUsers)
-    );
-
-    // Update state
-    setUsers(updatedUsers);
-
-    // Update selected user
-    const updatedUser =
-      updatedUsers.find(
-        (user) => user.id === userId
-      );
-
-    setSelectedUser(
-      updatedUser || null
-    );
-
-    // Create notification
-    createNotification(
-      userId,
-      isDeactivating
-        ? "Account Deactivated"
-        : "Account Reactivated",
-      isDeactivating
-        ? "Your account has been marked inactive by the administrator. You can still log in to your account."
-        : "Your account has been reactivated by the administrator.",
-      isDeactivating
-        ? "warning"
-        : "success"
-    );
-
-    // Tell other components
-    window.dispatchEvent(
-      new Event("usersUpdated")
-    );
-
-    alert(
-      `${targetUser.name}'s account has been ${actionText}.`
-    );
-=======
-=======
->>>>>>> 94515b4 (full backend)
   // User status is stored in MySQL; the backend also creates the notification.
   const changeUserStatus = async (userId, newStatus) => {
     try {
@@ -300,10 +88,6 @@ const AdminUsers = () => {
       setError(message);
       window.alert(message);
     }
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
   };
 
   // ---------------------------------------
@@ -338,14 +122,7 @@ const AdminUsers = () => {
 
   return (
     <div className="space-y-8">
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
       {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
->>>>>>> origin/master
-=======
-      {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
->>>>>>> 94515b4 (full backend)
 
       {/* Header */}
       <div>

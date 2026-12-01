@@ -1,29 +1,3 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-import { Navigate, Outlet } from "react-router-dom";
-
-const AdminRoute = () => {
-  const currentUser = JSON.parse(
-    localStorage.getItem("currentUser")
-  );
-
-  if (!currentUser) {
-    return <Navigate to="/login" replace />;
-  }
-
-  if (currentUser.role !== "admin") {
-    return <Navigate to="/" replace />;
-  }
-
-  return <Outlet />;
-};
-
-export default AdminRoute;
-
-=======
-=======
->>>>>>> 94515b4 (full backend)
 import { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import { fetchCurrentUser } from "../../api/client";
@@ -43,7 +17,3 @@ const AdminRoute = () => {
   return <Outlet />;
 };
 export default AdminRoute;
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)

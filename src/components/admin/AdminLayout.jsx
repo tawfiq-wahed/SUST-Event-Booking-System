@@ -1,15 +1,7 @@
 
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import { useEffect, useState } from "react";
 import { fetchCurrentUser } from "../../api/client";
->>>>>>> origin/master
-=======
-import { useEffect, useState } from "react";
-import { fetchCurrentUser } from "../../api/client";
->>>>>>> 94515b4 (full backend)
 import {
   LayoutDashboard,
   ClipboardList,
@@ -22,18 +14,6 @@ import {
 const AdminLayout = () => {
   const navigate = useNavigate();
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-  const currentUser = JSON.parse(
-    localStorage.getItem("currentUser")
-  );
-
-  const handleLogout = () => {
-    localStorage.removeItem("currentUser");
-    navigate("/login");
-=======
-=======
->>>>>>> 94515b4 (full backend)
   const [currentUser, setCurrentUser] = useState(null);
   useEffect(() => {
     fetchCurrentUser().then(setCurrentUser).catch(() => setCurrentUser(null));
@@ -43,10 +23,6 @@ const AdminLayout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("currentUser");
     navigate("/login", { replace: true });
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
   };
 
   const navItems = [

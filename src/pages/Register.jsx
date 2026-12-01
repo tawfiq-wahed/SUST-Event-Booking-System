@@ -11,14 +11,7 @@ import {
 } from "react-icons/fa";
 
 import Button from "../components/ui/buttons";
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import { registerUser, getErrorMessage } from "../api/client";
->>>>>>> origin/master
-=======
-import { registerUser, getErrorMessage } from "../api/client";
->>>>>>> 94515b4 (full backend)
 
 const Register = () => {
   const navigate = useNavigate();
@@ -44,15 +37,7 @@ const Register = () => {
     }));
   };
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-  const handleSubmit = (e) => {
-=======
   const handleSubmit = async (e) => {
->>>>>>> origin/master
-=======
-  const handleSubmit = async (e) => {
->>>>>>> 94515b4 (full backend)
     e.preventDefault();
 
     setError("");
@@ -67,13 +52,6 @@ const Register = () => {
       confirmPassword,
     } = formData;
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // Check empty fields
-=======
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
     if (
       !name.trim() ||
       !registrationNumber.trim() ||
@@ -87,89 +65,16 @@ const Register = () => {
       return;
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // Check password length
-=======
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
     if (password.length < 6) {
       setError("Password must be at least 6 characters.");
       return;
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // Check password match
-=======
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
     if (password !== confirmPassword) {
       setError("Passwords do not match.");
       return;
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // Get existing users
-    const existingUsers =
-      JSON.parse(localStorage.getItem("users")) || [];
-
-    // Check email
-    const emailExists = existingUsers.some(
-      (user) =>
-        user.email?.toLowerCase() ===
-        email.trim().toLowerCase()
-    );
-
-    if (emailExists) {
-      setError("An account with this email already exists.");
-      return;
-    }
-
-    // Check registration number
-    const registrationExists = existingUsers.some(
-      (user) =>
-        user.registrationNumber?.toLowerCase() ===
-        registrationNumber.trim().toLowerCase()
-    );
-
-    if (registrationExists) {
-      setError(
-        "An account with this registration number already exists."
-      );
-      return;
-    }
-
-    // Create user
-    const newUser = {
-      id: Date.now(),
-      name: name.trim(),
-      registrationNumber: registrationNumber.trim(),
-      email: email.trim(),
-      role,
-      batch: batch.trim(),
-      phone: "",
-      department: "",
-      password,
-    };
-
-    // Save user
-    localStorage.setItem(
-      "users",
-      JSON.stringify([
-        ...existingUsers,
-        newUser,
-      ])
-    );
-
-    // Go to login
-    navigate("/login");
-=======
-=======
->>>>>>> 94515b4 (full backend)
     try {
       await registerUser({
         name: name.trim(),
@@ -185,10 +90,6 @@ const Register = () => {
     } catch (err) {
       setError(getErrorMessage(err));
     }
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
   };
 
   return (

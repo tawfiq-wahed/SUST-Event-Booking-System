@@ -1,12 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import { fetchAllBookings, getErrorMessage, setBookingStatus, toMediaUrl } from "../../api/client";
->>>>>>> origin/master
-=======
-import { fetchAllBookings, getErrorMessage, setBookingStatus, toMediaUrl } from "../../api/client";
->>>>>>> 94515b4 (full backend)
 
 import {
   CalendarDays,
@@ -29,82 +22,6 @@ const AdminBookings = () => {
   const [selectedBooking, setSelectedBooking] =
     useState(null);
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-  // =========================================================
-  // LOAD BOOKINGS
-  // =========================================================
-
-  const loadBookings = () => {
-    let storedBookings = [];
-
-    try {
-      storedBookings =
-        JSON.parse(
-          localStorage.getItem("bookings")
-        ) || [];
-    } catch {
-      storedBookings = [];
-    }
-
-    const activeBookings =
-      storedBookings.filter(
-        (booking) =>
-          booking.status !== "Cancelled"
-      );
-
-    setBookings(
-      [...activeBookings].sort(
-        (a, b) =>
-          Number(b.id) -
-          Number(a.id)
-      )
-    );
-  };
-
-  // =========================================================
-  // INITIAL LOAD + SYNC
-  // =========================================================
-
-  useEffect(() => {
-    loadBookings();
-
-    const handleBookingsUpdated = () => {
-      loadBookings();
-    };
-
-    const handleStorageChange = (event) => {
-      if (event.key === "bookings") {
-        loadBookings();
-      }
-    };
-
-    window.addEventListener(
-      "bookingsUpdated",
-      handleBookingsUpdated
-    );
-
-    window.addEventListener(
-      "storage",
-      handleStorageChange
-    );
-
-    return () => {
-      window.removeEventListener(
-        "bookingsUpdated",
-        handleBookingsUpdated
-      );
-
-      window.removeEventListener(
-        "storage",
-        handleStorageChange
-      );
-    };
-  }, []);
-
-=======
-=======
->>>>>>> 94515b4 (full backend)
   // Load booking requests from MySQL.
   const loadBookings = async () => {
     try {
@@ -124,10 +41,6 @@ const AdminBookings = () => {
 
   const [error, setError] = useState("");
 
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
   // =========================================================
   // FILTER
   // =========================================================
@@ -238,377 +151,6 @@ const AdminBookings = () => {
     return "Time not provided";
   };
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-  // =========================================================
-  // TIME TEXT
-  // =========================================================
-
-  const getBookingTimeText = (booking) => {
-    const slots =
-      getBookingSlots(booking);
-
-    if (slots.length === 0) {
-      return "Time not provided";
-    }
-
-    return slots
-      .map((slot) =>
-        getSlotLabel(slot)
-      )
-      .join(", ");
-  };
-
-  // =========================================================
-  // TIME OVERLAP
-  // =========================================================
-
-  const isTimeOverlapping = (
-    start1,
-    end1,
-    start2,
-    end2
-  ) => {
-    if (
-      !start1 ||
-      !end1 ||
-      !start2 ||
-      !end2
-    ) {
-      return false;
-    }
-
-    return (
-      start1 < end2 &&
-      end1 > start2
-    );
-  };
-
-  // =========================================================
-  // CONFLICT
-  // =========================================================
-
-  const hasBookingConflict = (
-    targetBooking,
-    existingBooking
-  ) => {
-    if (
-      Number(
-        existingBooking.auditoriumId
-      ) !==
-      Number(
-        targetBooking.auditoriumId
-      )
-    ) {
-      return false;
-    }
-
-    if (
-      existingBooking.date !==
-      targetBooking.date
-    ) {
-      return false;
-    }
-
-    if (
-      existingBooking.status !==
-      "Approved"
-    ) {
-      return false;
-    }
-
-    const targetSlots =
-      getBookingSlots(
-        targetBooking
-      );
-
-    const existingSlots =
-      getBookingSlots(
-        existingBooking
-      );
-
-    return targetSlots.some(
-      (targetSlot) =>
-        existingSlots.some(
-          (existingSlot) =>
-            isTimeOverlapping(
-              targetSlot.startTime,
-              targetSlot.endTime,
-              existingSlot.startTime,
-              existingSlot.endTime
-            )
-        )
-    );
-  };
-
-  // =========================================================
-  // CREATE NOTIFICATION
-  // =========================================================
-
-  const createBookingNotification = (
-    booking,
-    newStatus
-  ) => {
-    if (
-      booking?.userId ===
-        undefined ||
-      booking?.userId === null
-    ) {
-      return;
-    }
-
-    let notifications = [];
-
-    try {
-      notifications =
-        JSON.parse(
-          localStorage.getItem(
-            "notifications"
-          )
-        ) || [];
-    } catch {
-      notifications = [];
-    }
-
-    const isApproved =
-      newStatus === "Approved";
-
-    const slotText =
-      getBookingTimeText(
-        booking
-      );
-
-    const notification = {
-      id:
-        Date.now() +
-        Math.floor(
-          Math.random() * 1000
-        ),
-
-      userId:
-        booking.userId,
-
-      title: isApproved
-        ? "Booking Approved"
-        : "Booking Rejected",
-
-      message: isApproved
-        ? `Your booking request for "${booking.eventTitle}" at ${booking.auditoriumName} on ${booking.date} for ${slotText} has been approved.`
-        : `Your booking request for "${booking.eventTitle}" at ${booking.auditoriumName} on ${booking.date} for ${slotText} has been rejected.`,
-
-      type: isApproved
-        ? "success"
-        : "error",
-
-      read: false,
-
-      createdAt:
-        new Date().toISOString(),
-
-      bookingId:
-        booking.id,
-
-      eventTitle:
-        booking.eventTitle || "",
-
-      auditoriumName:
-        booking.auditoriumName ||
-        "",
-
-      date:
-        booking.date || "",
-
-      selectedSlots:
-        booking.selectedSlots ||
-        [],
-
-      startTime:
-        booking.startTime ||
-        "",
-
-      endTime:
-        booking.endTime ||
-        "",
-    };
-
-    localStorage.setItem(
-      "notifications",
-      JSON.stringify([
-        notification,
-        ...notifications,
-      ])
-    );
-
-    window.dispatchEvent(
-      new Event(
-        "notificationsUpdated"
-      )
-    );
-  };
-
-  // =========================================================
-  // UPDATE BOOKING STATUS
-  // =========================================================
-
-  const updateBookingStatus = (
-    bookingId,
-    newStatus
-  ) => {
-    let currentBookings = [];
-
-    try {
-      currentBookings =
-        JSON.parse(
-          localStorage.getItem(
-            "bookings"
-          )
-        ) || [];
-    } catch {
-      currentBookings = [];
-    }
-
-    const targetBooking =
-      currentBookings.find(
-        (booking) =>
-          Number(booking.id) ===
-          Number(bookingId)
-      );
-
-    if (!targetBooking) {
-      return;
-    }
-
-    // =======================================================
-    // APPROVE
-    // =======================================================
-
-    if (
-      newStatus === "Approved"
-    ) {
-      const conflict =
-        currentBookings.some(
-          (existingBooking) => {
-            if (
-              Number(
-                existingBooking.id
-              ) ===
-              Number(
-                targetBooking.id
-              )
-            ) {
-              return false;
-            }
-
-            return hasBookingConflict(
-              targetBooking,
-              existingBooking
-            );
-          }
-        );
-
-      if (conflict) {
-        alert(
-          "Cannot approve this request because one or more selected time slots are already occupied by another approved booking."
-        );
-
-        return;
-      }
-    }
-
-    // =======================================================
-    // UPDATE
-    // =======================================================
-
-    const updatedBookings =
-      currentBookings.map(
-        (booking) =>
-          Number(booking.id) ===
-          Number(bookingId)
-            ? {
-                ...booking,
-                status:
-                  newStatus,
-                eventCreated:
-                  newStatus ===
-                  "Approved",
-                eventId:
-                  newStatus ===
-                  "Approved"
-                    ? `booking-${booking.id}`
-                    : null,
-                updatedAt:
-                  new Date().toISOString(),
-              }
-            : booking
-      );
-
-    localStorage.setItem(
-      "bookings",
-      JSON.stringify(
-        updatedBookings
-      )
-    );
-
-    // =======================================================
-    // NOTIFICATION
-    // =======================================================
-
-    if (
-      newStatus === "Approved" ||
-      newStatus === "Rejected"
-    ) {
-      createBookingNotification(
-        targetBooking,
-        newStatus
-      );
-    }
-
-    // =======================================================
-    // UPDATE APP
-    // =======================================================
-
-    window.dispatchEvent(
-      new Event(
-        "bookingsUpdated"
-      )
-    );
-
-    // =======================================================
-    // UPDATE ADMIN LIST
-    // =======================================================
-
-    const activeBookings =
-      updatedBookings.filter(
-        (booking) =>
-          booking.status !==
-          "Cancelled"
-      );
-
-    setBookings(
-      [...activeBookings].sort(
-        (a, b) =>
-          Number(b.id) -
-          Number(a.id)
-      )
-    );
-
-    // =======================================================
-    // UPDATE MODAL
-    // =======================================================
-
-    const updatedBooking =
-      updatedBookings.find(
-        (booking) =>
-          Number(booking.id) ===
-          Number(bookingId)
-      );
-
-    setSelectedBooking(
-      updatedBooking || null
-    );
-=======
-=======
->>>>>>> 94515b4 (full backend)
   // The backend validates conflicts, updates status, and creates the user notification transactionally.
   const updateBookingStatus = async (bookingId, newStatus) => {
     try {
@@ -626,10 +168,6 @@ const AdminBookings = () => {
     const start = booking.startDate || booking.date;
     const end = booking.endDate || booking.bookingEndDate || start;
     return end && end !== start ? `${start} – ${end}` : start || "Date not provided";
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
   };
 
   // =========================================================
@@ -691,14 +229,7 @@ const AdminBookings = () => {
 
   return (
     <div className="space-y-8">
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
       {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
->>>>>>> origin/master
-=======
-      {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
->>>>>>> 94515b4 (full backend)
 
       {/* HEADER */}
 
@@ -871,16 +402,7 @@ const AdminBookings = () => {
                             className="text-green-700"
                           />
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-                          {booking.date ||
-                            "Date not provided"}
-=======
                           {getBookingPeriod(booking)}
->>>>>>> origin/master
-=======
-                          {getBookingPeriod(booking)}
->>>>>>> 94515b4 (full backend)
                         </div>
 
                         <div className="flex items-start gap-2">
@@ -1149,16 +671,7 @@ const AdminBookings = () => {
                     </p>
 
                     <p className="mt-1 font-medium text-gray-800">
-<<<<<<< HEAD
-<<<<<<< HEAD
-                      {selectedBooking.date ||
-                        "Not provided"}
-=======
                       {getBookingPeriod(selectedBooking)}
->>>>>>> origin/master
-=======
-                      {getBookingPeriod(selectedBooking)}
->>>>>>> 94515b4 (full backend)
                     </p>
 
                   </div>
@@ -1386,17 +899,7 @@ const AdminBookings = () => {
                 {selectedBooking.posterUrl ? (
 
                   <img
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    src={
-                      selectedBooking.posterUrl
-                    }
-=======
                     src={toMediaUrl(selectedBooking.posterUrl)}
->>>>>>> origin/master
-=======
-                    src={toMediaUrl(selectedBooking.posterUrl)}
->>>>>>> 94515b4 (full backend)
                     alt={
                       selectedBooking.eventTitle ||
                       "Event poster"

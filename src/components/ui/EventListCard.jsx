@@ -8,16 +8,8 @@ import {
 import { Link } from "react-router-dom";
 
 import Button from "./buttons";
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import { toMediaUrl } from "../../api/client";
 import { formatEventDateRange } from "../../utils/eventHelpers";
->>>>>>> origin/master
-=======
-import { toMediaUrl } from "../../api/client";
-import { formatEventDateRange } from "../../utils/eventHelpers";
->>>>>>> 94515b4 (full backend)
 
 const FALLBACK_EVENT_IMAGE =
   "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80";
@@ -41,15 +33,7 @@ const EventListCard = ({ event }) => {
         {event.image ? (
 
           <img
-<<<<<<< HEAD
-<<<<<<< HEAD
-            src={event.image || FALLBACK_EVENT_IMAGE}
-=======
             src={toMediaUrl(event.image) || FALLBACK_EVENT_IMAGE}
->>>>>>> origin/master
-=======
-            src={toMediaUrl(event.image) || FALLBACK_EVENT_IMAGE}
->>>>>>> 94515b4 (full backend)
             alt={event.title}
             className="h-full w-full object-cover transition duration-500 hover:scale-105"
             onError={(e) => {
@@ -127,16 +111,7 @@ const EventListCard = ({ event }) => {
             <FaCalendarAlt className="mt-0.5 shrink-0 text-green-700" />
 
             <span className="line-clamp-1">
-<<<<<<< HEAD
-<<<<<<< HEAD
-              {event.date ||
-                "Date not available"}
-=======
               {formatEventDateRange(event)}
->>>>>>> origin/master
-=======
-              {formatEventDateRange(event)}
->>>>>>> 94515b4 (full backend)
             </span>
 
           </div>

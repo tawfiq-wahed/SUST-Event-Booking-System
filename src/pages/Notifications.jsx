@@ -1,281 +1,4 @@
 import { useEffect, useState } from "react";
-<<<<<<< HEAD
-<<<<<<< HEAD
-import {
-  Bell,
-  CheckCircle2,
-  XCircle,
-  AlertTriangle,
-  Info,
-  Trash2,
-  Check,
-} from "lucide-react";
-
-const Notifications = () => {
-  const [notifications, setNotifications] = useState([]);
-
-  // ==========================================
-  // GET CURRENT USER
-  // ==========================================
-
-  const getCurrentUser = () => {
-    try {
-      return JSON.parse(
-        localStorage.getItem("currentUser")
-      );
-    } catch {
-      return null;
-    }
-  };
-
-  // ==========================================
-  // LOAD NOTIFICATIONS
-  // ==========================================
-
-  const loadNotifications = () => {
-    const currentUser = getCurrentUser();
-
-    if (!currentUser) {
-      setNotifications([]);
-      return;
-    }
-
-    let allNotifications = [];
-
-    try {
-      allNotifications =
-        JSON.parse(
-          localStorage.getItem("notifications")
-        ) || [];
-    } catch {
-      allNotifications = [];
-    }
-
-    const userNotifications =
-      allNotifications
-        .filter(
-          (notification) =>
-            String(notification.userId) ===
-            String(currentUser.id)
-        )
-        .sort(
-          (a, b) =>
-            new Date(b.createdAt || 0) -
-            new Date(a.createdAt || 0)
-        );
-
-    setNotifications(userNotifications);
-  };
-
-  // ==========================================
-  // INITIAL LOAD + REAL-TIME UPDATE
-  // ==========================================
-
-  useEffect(() => {
-    loadNotifications();
-
-    // Same-tab update
-    const handleNotificationsUpdated = () => {
-      loadNotifications();
-    };
-
-    // Cross-tab update
-    const handleStorageChange = (event) => {
-      if (
-        event.key === "notifications" ||
-        event.key === "currentUser"
-      ) {
-        loadNotifications();
-      }
-    };
-
-    // Current user updated
-    const handleUserUpdated = () => {
-      loadNotifications();
-    };
-
-    window.addEventListener(
-      "notificationsUpdated",
-      handleNotificationsUpdated
-    );
-
-    window.addEventListener(
-      "storage",
-      handleStorageChange
-    );
-
-    window.addEventListener(
-      "userUpdated",
-      handleUserUpdated
-    );
-
-    return () => {
-      window.removeEventListener(
-        "notificationsUpdated",
-        handleNotificationsUpdated
-      );
-
-      window.removeEventListener(
-        "storage",
-        handleStorageChange
-      );
-
-      window.removeEventListener(
-        "userUpdated",
-        handleUserUpdated
-      );
-    };
-  }, []);
-
-  // ==========================================
-  // SAVE NOTIFICATIONS
-  // ==========================================
-
-  const saveNotifications = (notifications) => {
-    localStorage.setItem(
-      "notifications",
-      JSON.stringify(notifications)
-    );
-
-    window.dispatchEvent(
-      new Event("notificationsUpdated")
-    );
-  };
-
-  // ==========================================
-  // MARK AS READ
-  // ==========================================
-
-  const markAsRead = (notificationId) => {
-    let allNotifications = [];
-
-    try {
-      allNotifications =
-        JSON.parse(
-          localStorage.getItem("notifications")
-        ) || [];
-    } catch {
-      allNotifications = [];
-    }
-
-    const updatedNotifications =
-      allNotifications.map(
-        (notification) =>
-          String(notification.id) ===
-          String(notificationId)
-            ? {
-                ...notification,
-                read: true,
-              }
-            : notification
-      );
-
-    saveNotifications(updatedNotifications);
-  };
-
-  // ==========================================
-  // MARK ALL AS READ
-  // ==========================================
-
-  const markAllAsRead = () => {
-    const currentUser = getCurrentUser();
-
-    if (!currentUser) {
-      return;
-    }
-
-    let allNotifications = [];
-
-    try {
-      allNotifications =
-        JSON.parse(
-          localStorage.getItem("notifications")
-        ) || [];
-    } catch {
-      allNotifications = [];
-    }
-
-    const updatedNotifications =
-      allNotifications.map(
-        (notification) =>
-          String(notification.userId) ===
-          String(currentUser.id)
-            ? {
-                ...notification,
-                read: true,
-              }
-            : notification
-      );
-
-    saveNotifications(updatedNotifications);
-  };
-
-  // ==========================================
-  // DELETE ONE NOTIFICATION
-  // ==========================================
-
-  const deleteNotification = (
-    notificationId
-  ) => {
-    let allNotifications = [];
-
-    try {
-      allNotifications =
-        JSON.parse(
-          localStorage.getItem("notifications")
-        ) || [];
-    } catch {
-      allNotifications = [];
-    }
-
-    const updatedNotifications =
-      allNotifications.filter(
-        (notification) =>
-          String(notification.id) !==
-          String(notificationId)
-      );
-
-    saveNotifications(updatedNotifications);
-  };
-
-  // ==========================================
-  // CLEAR ALL USER NOTIFICATIONS
-  // ==========================================
-
-  const clearAllNotifications = () => {
-    const currentUser = getCurrentUser();
-
-    if (!currentUser) {
-      return;
-    }
-
-    let allNotifications = [];
-
-    try {
-      allNotifications =
-        JSON.parse(
-          localStorage.getItem("notifications")
-        ) || [];
-    } catch {
-      allNotifications = [];
-    }
-
-    const updatedNotifications =
-      allNotifications.filter(
-        (notification) =>
-          String(notification.userId) !==
-          String(currentUser.id)
-      );
-
-    saveNotifications(updatedNotifications);
-  };
-
-  // ==========================================
-  // NOTIFICATION ICON
-  // ==========================================
-=======
-=======
->>>>>>> 94515b4 (full backend)
 import { Bell, CheckCircle2, XCircle, AlertTriangle, Info, Trash2, Check } from "lucide-react";
 import { clearNotificationsApi, deleteNotificationApi, fetchNotifications, getErrorMessage, markAllNotificationsRead, markNotificationRead } from "../api/client";
 
@@ -315,10 +38,6 @@ const Notifications = () => {
 
   // NOTIFICATION ICON
 
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
 
   const getNotificationIcon = (type) => {
     switch (type) {
@@ -356,21 +75,9 @@ const Notifications = () => {
     }
   };
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-  // ==========================================
-  // DATE FORMAT
-  // ==========================================
-=======
   
   // DATE FORMAT
  
->>>>>>> origin/master
-=======
-  
-  // DATE FORMAT
- 
->>>>>>> 94515b4 (full backend)
 
   const formatDate = (date) => {
     if (!date) {
@@ -392,41 +99,17 @@ const Notifications = () => {
     );
   };
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-  // ==========================================
-  // UNREAD COUNT
-  // ==========================================
-
-=======
   // UNREAD COUNT
  
->>>>>>> origin/master
-=======
-  // UNREAD COUNT
- 
->>>>>>> 94515b4 (full backend)
   const unreadCount =
     notifications.filter(
       (notification) =>
         !notification.read
     ).length;
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-  // ==========================================
-  // UI
-  // ==========================================
-=======
  
   // UI
  
->>>>>>> origin/master
-=======
- 
-  // UI
- 
->>>>>>> 94515b4 (full backend)
 
   return (
     <main className="min-h-screen bg-gray-50 py-12">
@@ -458,16 +141,8 @@ const Notifications = () => {
           </div>
         </div>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         {error && <div role="alert" className="mb-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
 
->>>>>>> origin/master
-=======
-        {error && <div role="alert" className="mb-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
-
->>>>>>> 94515b4 (full backend)
         {/* ACTION BAR */}
 
         {notifications.length > 0 && (

@@ -1,43 +1,5 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-<<<<<<< HEAD
-<<<<<<< HEAD
-import {
-  FaUser,
-  FaEnvelope,
-  FaPhone,
-  FaGraduationCap,
-  FaUsers,
-  FaIdCard,
-  FaLock,
-  FaSave,
-} from "react-icons/fa";
-
-const Profile = () => {
-  const navigate = useNavigate();
-
-  const [formData, setFormData] = useState({
-    name: "",
-    registrationNumber: "",
-    email: "",
-    phone: "",
-    department: "",
-    batch: "",
-    role: "student",
-  });
-
-  const [passwordData, setPasswordData] = useState({
-    currentPassword: "",
-    newPassword: "",
-    confirmPassword: "",
-  });
-
-  const [profileMessage, setProfileMessage] = useState("");
-  const [profileError, setProfileError] = useState("");
-
-=======
-=======
->>>>>>> 94515b4 (full backend)
 import { FaUser, FaEnvelope, FaPhone, FaGraduationCap, FaUsers, FaIdCard, FaLock, FaSave } from "react-icons/fa";
 import { changePassword, fetchCurrentUser, getErrorMessage, updateProfile } from "../api/client";
 
@@ -47,220 +9,19 @@ const Profile = () => {
   const [passwordData, setPasswordData] = useState({ currentPassword: "", newPassword: "", confirmPassword: "" });
   const [profileMessage, setProfileMessage] = useState("");
   const [profileError, setProfileError] = useState("");
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
   const [passwordMessage, setPasswordMessage] = useState("");
   const [passwordError, setPasswordError] = useState("");
 
   useEffect(() => {
-<<<<<<< HEAD
-<<<<<<< HEAD
-    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-
-    if (!currentUser) {
-      navigate("/login");
-      return;
-    }
-
-    setFormData({
-      name: currentUser.name || "",
-      registrationNumber: currentUser.registrationNumber || "",
-      email: currentUser.email || "",
-      phone: currentUser.phone || "",
-      department: currentUser.department || "",
-      batch: currentUser.batch || "",
-      role: currentUser.role || "student",
-    });
-=======
-=======
->>>>>>> 94515b4 (full backend)
     if (!localStorage.getItem("token")) { navigate("/login", { replace: true }); return; }
     fetchCurrentUser().then((user) => setFormData({
       name: user.name || "", registrationNumber: user.registrationNumber || "", email: user.email || "",
       phone: user.phone || "", department: user.department || "", batch: user.batch || "", role: user.role || "student",
     })).catch(() => navigate("/login", { replace: true }));
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
   }, [navigate]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
-    setProfileMessage("");
-    setProfileError("");
-  };
-
-  const handlePasswordChange = (e) => {
-    const { name, value } = e.target;
-
-    setPasswordData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
-    setPasswordMessage("");
-    setPasswordError("");
-  };
-
-  const handleProfileSubmit = (e) => {
-    e.preventDefault();
-
-    setProfileMessage("");
-    setProfileError("");
-
-    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-
-    if (!currentUser) {
-      navigate("/login");
-      return;
-    }
-
-    const users = JSON.parse(localStorage.getItem("users")) || [];
-
-    // Check duplicate email
-    const emailExists = users.some(
-      (user) =>
-        user.id !== currentUser.id &&
-        user.email?.toLowerCase() === formData.email.trim().toLowerCase(),
-    );
-
-    if (emailExists) {
-      setProfileError("This email is already registered with another account.");
-      return;
-    }
-
-    // Check duplicate registration number
-    const registrationExists = users.some(
-      (user) =>
-        user.id !== currentUser.id &&
-        user.registrationNumber?.toLowerCase() ===
-          formData.registrationNumber.trim().toLowerCase(),
-    );
-
-    if (registrationExists) {
-      setProfileError("This registration number is already registered.");
-      return;
-    }
-
-    // Updated user
-    const updatedUser = {
-      ...currentUser,
-      name: formData.name.trim(),
-      registrationNumber: formData.registrationNumber.trim(),
-      email: formData.email.trim(),
-      phone: formData.phone.trim(),
-      department: formData.department.trim(),
-      batch: formData.batch.trim(),
-      role: formData.role,
-    };
-
-    // Update users
-    const updatedUsers = users.map((user) =>
-      user.id === currentUser.id
-        ? {
-            ...user,
-            ...updatedUser,
-          }
-        : user,
-    );
-
-    localStorage.setItem("users", JSON.stringify(updatedUsers));
-
-    // Update current user
-    localStorage.setItem("currentUser", JSON.stringify(updatedUser));
-
-    // Notify Navbar
-    window.dispatchEvent(new Event("userUpdated"));
-
-    // Success message
-    setProfileMessage("Profile updated successfully!");
-
-    // Hide message after 3 seconds
-    setTimeout(() => {
-      setProfileMessage("");
-    }, 3000);
-  };
-
-  const handlePasswordSubmit = (e) => {
-    e.preventDefault();
-
-    setPasswordMessage("");
-    setPasswordError("");
-
-    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-
-    if (!currentUser) {
-      navigate("/login");
-      return;
-    }
-
-    const users = JSON.parse(localStorage.getItem("users")) || [];
-
-    const user = users.find((item) => item.id === currentUser.id);
-
-    if (!user) {
-      setPasswordError("User account could not be found.");
-      return;
-    }
-
-    // Check current password
-    if (passwordData.currentPassword !== user.password) {
-      setPasswordError("Current password is incorrect.");
-      return;
-    }
-
-    // Check new password length
-    if (passwordData.newPassword.length < 6) {
-      setPasswordError("New password must be at least 6 characters.");
-      return;
-    }
-
-    // Check password confirmation
-    if (passwordData.newPassword !== passwordData.confirmPassword) {
-      setPasswordError("New passwords do not match.");
-      return;
-    }
-
-    // Update password
-    const updatedUsers = users.map((item) =>
-      item.id === currentUser.id
-        ? {
-            ...item,
-            password: passwordData.newPassword,
-          }
-        : item,
-    );
-
-    localStorage.setItem("users", JSON.stringify(updatedUsers));
-
-    // Clear password fields
-    setPasswordData({
-      currentPassword: "",
-      newPassword: "",
-      confirmPassword: "",
-    });
-
-    // Success message
-    setPasswordMessage("Password changed successfully!");
-
-    // Hide message after 3 seconds
-    setTimeout(() => {
-      setPasswordMessage("");
-    }, 3000);
-=======
-=======
->>>>>>> 94515b4 (full backend)
     setFormData((prev) => ({ ...prev, [name]: value }));
     setProfileMessage(""); setProfileError("");
   };
@@ -286,10 +47,6 @@ const Profile = () => {
       setPasswordData({ currentPassword: "", newPassword: "", confirmPassword: "" });
       setPasswordMessage(result.message || "Password changed successfully!");
     } catch (err) { setPasswordError(getErrorMessage(err)); }
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
   };
 
   return (

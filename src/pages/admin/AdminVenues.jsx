@@ -1,12 +1,5 @@
 import { useEffect, useState } from "react";
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import { createVenue, deleteVenueApi, fetchVenues, getErrorMessage, updateVenueApi, toMediaUrl } from "../../api/client";
->>>>>>> origin/master
-=======
-import { createVenue, deleteVenueApi, fetchVenues, getErrorMessage, updateVenueApi, toMediaUrl } from "../../api/client";
->>>>>>> 94515b4 (full backend)
 
 import {
   Building2,
@@ -19,30 +12,10 @@ import {
   Save,
 } from "lucide-react";
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-import {
-  getVenues,
-  addVenue,
-  updateVenue,
-  deleteVenue,
-} from "../../utils/venueStorage";
-
-=======
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
 const emptyForm = {
   name: "",
   capacity: "",
   location: "",
-<<<<<<< HEAD
-<<<<<<< HEAD
-  image: "",
-=======
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
   facilities: "",
   availability: "Available",
 };
@@ -58,54 +31,6 @@ const AdminVenues = () => {
   const [formData, setFormData] =
     useState(emptyForm);
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-  // =========================================
-  // LOAD
-  // =========================================
-
-  const loadVenues = () => {
-    setVenues(getVenues());
-  };
-
-  useEffect(() => {
-    loadVenues();
-
-    const handleUpdate = () => {
-      loadVenues();
-    };
-
-    const handleStorage = (event) => {
-      if (event.key === "venues") {
-        loadVenues();
-      }
-    };
-
-    window.addEventListener(
-      "venuesUpdated",
-      handleUpdate
-    );
-
-    window.addEventListener(
-      "storage",
-      handleStorage
-    );
-
-    return () => {
-      window.removeEventListener(
-        "venuesUpdated",
-        handleUpdate
-      );
-
-      window.removeEventListener(
-        "storage",
-        handleStorage
-      );
-    };
-  }, []);
-=======
-=======
->>>>>>> 94515b4 (full backend)
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const loadVenues = async () => {
@@ -113,10 +38,6 @@ const AdminVenues = () => {
     catch (err) { setError(getErrorMessage(err)); }
   };
   useEffect(() => { loadVenues(); }, []);
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
 
   // =========================================
   // INPUT
@@ -155,13 +76,6 @@ const AdminVenues = () => {
       name: venue.name || "",
       capacity: venue.capacity || "",
       location: venue.location || "",
-<<<<<<< HEAD
-<<<<<<< HEAD
-      image: venue.image || "",
-=======
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
       facilities:
         Array.isArray(venue.facilities)
           ? venue.facilities.join(", ")
@@ -174,71 +88,6 @@ const AdminVenues = () => {
     setShowModal(true);
   };
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-  // =========================================
-  // SAVE
-  // =========================================
-
-  const handleSave = () => {
-    if (!formData.name.trim()) {
-      alert("Venue name is required.");
-      return;
-    }
-
-    if (
-      !formData.capacity ||
-      Number(formData.capacity) <= 0
-    ) {
-      alert("Enter a valid capacity.");
-      return;
-    }
-
-    if (!formData.location.trim()) {
-      alert("Location is required.");
-      return;
-    }
-
-    const venueData = {
-      name: formData.name.trim(),
-
-      capacity:
-        Number(formData.capacity),
-
-      location:
-        formData.location.trim(),
-
-      image:
-        formData.image.trim() ||
-        "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80",
-
-      facilities:
-        formData.facilities
-          .split(",")
-          .map((item) => item.trim())
-          .filter(Boolean),
-
-      availability:
-        formData.availability,
-    };
-
-    if (editingVenue) {
-      updateVenue(
-        editingVenue.id,
-        venueData
-      );
-    } else {
-      addVenue(venueData);
-    }
-
-    loadVenues();
-
-    setShowModal(false);
-    setEditingVenue(null);
-    setFormData(emptyForm);
-=======
-=======
->>>>>>> 94515b4 (full backend)
   const handleSave = async () => {
     if (!formData.name.trim() || !formData.capacity || Number(formData.capacity) <= 0 || !formData.location.trim()) {
       setError("Enter a venue name, valid capacity, and location.");
@@ -257,40 +106,17 @@ const AdminVenues = () => {
       setShowModal(false); setEditingVenue(null); setFormData(emptyForm);
     } catch (err) { setError(getErrorMessage(err)); }
     finally { setSaving(false); }
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
   };
 
   // =========================================
   // DELETE
   // =========================================
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-  const handleDelete = (venue) => {
-    const confirmed = window.confirm(
-      `Are you sure you want to delete "${venue.name}"?`
-    );
-
-    if (!confirmed) return;
-
-    deleteVenue(venue.id);
-
-    loadVenues();
-=======
-=======
->>>>>>> 94515b4 (full backend)
   const handleDelete = async (venue) => {
     const confirmed = window.confirm(`Are you sure you want to delete "${venue.name}"?`);
     if (!confirmed) return;
     try { await deleteVenueApi(venue.id); await loadVenues(); }
     catch (err) { setError(getErrorMessage(err)); }
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
   };
 
   // =========================================
@@ -300,14 +126,7 @@ const AdminVenues = () => {
   return (
     <div className="space-y-8">
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
       {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
->>>>>>> origin/master
-=======
-      {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
->>>>>>> 94515b4 (full backend)
       {/* HEADER */}
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -404,15 +223,7 @@ const AdminVenues = () => {
               <div className="relative h-48 bg-gray-100">
 
                 <img
-<<<<<<< HEAD
-<<<<<<< HEAD
-                  src={venue.image}
-=======
                   src={toMediaUrl(venue.image)}
->>>>>>> origin/master
-=======
-                  src={toMediaUrl(venue.image)}
->>>>>>> 94515b4 (full backend)
                   alt={venue.name}
                   className="h-full w-full object-cover"
                 />
@@ -532,17 +343,8 @@ const AdminVenues = () => {
             }
           >
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-            {/* HEADER */}
-=======
             {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
       {/* HEADER */}
->>>>>>> origin/master
-=======
-            {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
-      {/* HEADER */}
->>>>>>> 94515b4 (full backend)
 
             <div className="flex items-start justify-between border-b border-gray-200 p-6">
 
@@ -632,38 +434,9 @@ const AdminVenues = () => {
 
               </div>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-              {/* IMAGE */}
-
-              <div>
-
-                <label className="text-sm font-semibold text-gray-700">
-                  Image URL
-                </label>
-
-                <input
-                  name="image"
-                  value={formData.image}
-                  onChange={handleChange}
-                  placeholder="https://..."
-                  className="mt-2 w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100"
-                />
-
-                <p className="mt-1 text-xs text-gray-400">
-                  Leave empty to use the default image.
-                </p>
-
-=======
               {/* The original venue pictures are fixed and cannot be edited here. */}
               <div className="rounded-xl border border-green-100 bg-green-50 p-3 text-sm text-green-800">
                 Original SUST venue pictures are fixed and will remain unchanged.
->>>>>>> origin/master
-=======
-              {/* The original venue pictures are fixed and cannot be edited here. */}
-              <div className="rounded-xl border border-green-100 bg-green-50 p-3 text-sm text-green-800">
-                Original SUST venue pictures are fixed and will remain unchanged.
->>>>>>> 94515b4 (full backend)
               </div>
 
               {/* FACILITIES */}
@@ -734,28 +507,12 @@ const AdminVenues = () => {
               <button
                 type="button"
                 onClick={handleSave}
-<<<<<<< HEAD
-<<<<<<< HEAD
-                className="inline-flex items-center gap-2 rounded-xl bg-green-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-900"
-              >
-                <Save size={17} />
-
-                {editingVenue
-                  ? "Save Changes"
-                  : "Add Venue"}
-=======
-=======
->>>>>>> 94515b4 (full backend)
                 disabled={saving}
                 className="inline-flex items-center gap-2 rounded-xl bg-green-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-900 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Save size={17} />
 
                 {saving ? "Saving…" : editingVenue ? "Save Changes" : "Add Venue"}
-<<<<<<< HEAD
->>>>>>> origin/master
-=======
->>>>>>> 94515b4 (full backend)
               </button>
 
             </div>
