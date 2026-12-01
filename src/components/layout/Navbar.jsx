@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import {
   Link,
   NavLink,
@@ -243,10 +244,59 @@ const Navbar = () => {
       "currentUser"
     );
 
+=======
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { HiBars3, HiXMark, HiBell } from "react-icons/hi2";
+import { FaArrowRight, FaUser, FaCheckCircle, FaTimesCircle, FaExclamationTriangle, FaInfoCircle } from "react-icons/fa";
+import { useEffect, useState } from "react";
+import Button from "../ui/buttons";
+import { deleteNotificationApi, fetchCurrentUser, fetchNotifications, markAllNotificationsRead, markNotificationRead } from "../../api/client";
+
+const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [notifications, setNotifications] = useState([]);
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [currentUser, setCurrentUser] = useState(null);
+  const navigate = useNavigate();
+
+  const loadNotifications = async () => {
+    if (!localStorage.getItem("token")) { setNotifications([]); return; }
+    try { setNotifications(await fetchNotifications()); }
+    catch { setNotifications([]); }
+  };
+
+  useEffect(() => {
+    let active = true;
+    if (localStorage.getItem("token")) {
+      fetchCurrentUser().then((user) => { if (active) setCurrentUser(user); })
+        .catch(() => { localStorage.removeItem("token"); if (active) setCurrentUser(null); });
+      loadNotifications();
+    }
+    const handleNotificationsUpdated = () => loadNotifications();
+    const handleUserUpdated = () => {
+      if (localStorage.getItem("token")) fetchCurrentUser().then((user) => active && setCurrentUser(user)).catch(() => {});
+    };
+    window.addEventListener("notificationsUpdated", handleNotificationsUpdated);
+    window.addEventListener("userUpdated", handleUserUpdated);
+    return () => {
+      active = false;
+      window.removeEventListener("notificationsUpdated", handleNotificationsUpdated);
+      window.removeEventListener("userUpdated", handleUserUpdated);
+    };
+  }, []);
+
+  const unreadCount = notifications.filter((notification) => !notification.read).length;
+  const navLinkStyle = ({ isActive }) => isActive ? "text-green-800 font-semibold" : "text-gray-900 hover:text-green-600 transition";
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("currentUser"); // remove legacy cached profile from older versions
+>>>>>>> origin/master
     setCurrentUser(null);
     setNotifications([]);
     setShowNotifications(false);
     setIsOpen(false);
+<<<<<<< HEAD
 
     window.dispatchEvent(
       new Event("userUpdated")
@@ -353,6 +403,23 @@ const Navbar = () => {
     );
   };
 
+=======
+    navigate("/login", { replace: true });
+  };
+
+  const markAsRead = async (notificationId) => {
+    try { await markNotificationRead(notificationId); await loadNotifications(); }
+    catch { /* API source remains authoritative; the notifications page shows request errors. */ }
+  };
+  const markAllAsRead = async () => {
+    try { await markAllNotificationsRead(); await loadNotifications(); }
+    catch { /* No local data is modified on failure. */ }
+  };
+  const deleteNotification = async (notificationId) => {
+    try { await deleteNotificationApi(notificationId); await loadNotifications(); }
+    catch { /* No local data is modified on failure. */ }
+  };
+>>>>>>> origin/master
   // ==========================================
   // NOTIFICATION ICON
   // ==========================================

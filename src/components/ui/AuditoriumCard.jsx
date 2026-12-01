@@ -7,6 +7,10 @@ import {
 
 import { useNavigate } from "react-router-dom";
 import Button from "./buttons";
+<<<<<<< HEAD
+=======
+import { toMediaUrl } from "../../api/client";
+>>>>>>> origin/master
 
 const AuditoriumCard = ({ auditorium }) => {
   const navigate = useNavigate();
@@ -22,12 +26,19 @@ const AuditoriumCard = ({ auditorium }) => {
 
   const handleBooking = () => {
     // Check logged-in user
+<<<<<<< HEAD
     const currentUser = JSON.parse(
       localStorage.getItem("currentUser")
     );
 
     // User must login before booking
     if (!currentUser) {
+=======
+    const token = localStorage.getItem("token");
+
+    // User must login before booking
+    if (!token) {
+>>>>>>> origin/master
       navigate("/login");
       return;
     }
@@ -43,7 +54,11 @@ const AuditoriumCard = ({ auditorium }) => {
       <div className="relative h-56 overflow-hidden">
 
         <img
+<<<<<<< HEAD
           src={image}
+=======
+          src={toMediaUrl(image)}
+>>>>>>> origin/master
           alt={name}
           className="h-full w-full object-cover transition duration-300 hover:scale-105"
         />

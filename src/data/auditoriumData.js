@@ -1,3 +1,8 @@
+<<<<<<< HEAD
+=======
+// Fixed venue pictures from the original SUST Event Booking project.
+// These are intentionally not editable from the Admin UI.
+>>>>>>> origin/master
 const auditoriumData = [
   {
     id: 1,
@@ -20,7 +25,11 @@ const auditoriumData = [
   {
     id: 3,
     name: "Central Field",
+<<<<<<< HEAD
     capacity: 10000,
+=======
+    capacity: 6000,
+>>>>>>> origin/master
     location: "Central Field,SUST",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr-wcroWvnf8TOpDVDP0VoAnS9GQvdJ889KG-ioTbUlxlSkFWg69pzdT1h&s=10",
     facilities: ["Play Ground"],
@@ -29,7 +38,11 @@ const auditoriumData = [
   {
     id: 4,
     name: "Handball Ground",
+<<<<<<< HEAD
     capacity: 5000,
+=======
+    capacity: 1500,
+>>>>>>> origin/master
     location: "New Food Court,SUST",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7n79vFlcp3aBJeJ_YrNJ3uNb3BHn13YweHlDYv-sbVhMDJj76oP_8ERGw&s=10",
     facilities: ["Play Ground"],
@@ -38,7 +51,11 @@ const auditoriumData = [
   {
     id: 5,
     name: "Basketball Ground",
+<<<<<<< HEAD
     capacity: 2000,
+=======
+    capacity: 600,
+>>>>>>> origin/master
     location: "UC,SUST",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJYM2cPCHy5FdzrWYuKzRluSVKFfP-UKb8IzMUxb0f-g&s=10",
     facilities: ["Play Ground"],

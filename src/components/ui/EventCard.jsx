@@ -1,4 +1,9 @@
 import Button from "./buttons";
+<<<<<<< HEAD
+=======
+import { toMediaUrl } from "../../api/client";
+import { formatEventDateRange } from "../../utils/eventHelpers";
+>>>>>>> origin/master
 import { Link } from "react-router-dom";
 
 const FALLBACK_EVENT_IMAGE =
@@ -13,7 +18,11 @@ const EventCard = ({ event }) => {
       <div className="h-56 w-full overflow-hidden">
 
         <img
+<<<<<<< HEAD
           src={event.image || FALLBACK_EVENT_IMAGE}
+=======
+          src={toMediaUrl(event.image) || FALLBACK_EVENT_IMAGE}
+>>>>>>> origin/master
           alt={event.title}
           className="h-full w-full object-cover"
           onError={(e) => {
@@ -29,10 +38,21 @@ const EventCard = ({ event }) => {
 
         {/* Category */}
 
+<<<<<<< HEAD
         <span className="w-fit rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-green-800">
           {event.category ||
             "Campus Event"}
         </span>
+=======
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="w-fit rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-green-800">
+            {event.category || "Campus Event"}
+          </span>
+          <span className={`w-fit rounded-full px-3 py-1 text-xs font-semibold ${event.status === "Running" ? "bg-green-100 text-green-800" : event.status === "Past" ? "bg-gray-100 text-gray-700" : "bg-sky-100 text-sky-800"}`}>
+            {event.status || "Upcoming"}
+          </span>
+        </div>
+>>>>>>> origin/master
 
         {/* Title */}
 
@@ -45,7 +65,11 @@ const EventCard = ({ event }) => {
         <div className="mt-4 space-y-2 text-sm font-semibold text-gray-900">
 
           <p>
+<<<<<<< HEAD
             {event.date}
+=======
+            {formatEventDateRange(event)}
+>>>>>>> origin/master
           </p>
 
           <p>

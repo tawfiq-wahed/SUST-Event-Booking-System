@@ -10,6 +10,10 @@ import EventDetails from "../pages/EventDetails";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import Venues from "../pages/Venues";
+<<<<<<< HEAD
+=======
+import VenueDetails from "../pages/VenueDetails";
+>>>>>>> origin/master
 import Dashboard from "../pages/Dashboard";
 import Notfound from "../pages/Notfound";
 import About from "../pages/About";
@@ -75,6 +79,13 @@ const Approute = () => {
             path="/venues"
             element={<Venues />}
           />
+<<<<<<< HEAD
+=======
+          <Route
+            path="/venues/:venueId"
+            element={<VenueDetails />}
+          />
+>>>>>>> origin/master
 
           {/* Booking */}
           <Route

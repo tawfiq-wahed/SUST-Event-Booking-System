@@ -1,4 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
+<<<<<<< HEAD
+=======
+import { fetchAllBookings, getErrorMessage } from "../../api/client";
+>>>>>>> origin/master
 import {
   CalendarDays,
   Clock3,
@@ -7,11 +11,15 @@ import {
   Building2,
 } from "lucide-react";
 
+<<<<<<< HEAD
 import auditoriumData from "../../data/auditoriumData";
+=======
+>>>>>>> origin/master
 
 const AdminSchedule = () => {
   const [bookings, setBookings] = useState([]);
 
+<<<<<<< HEAD
   // =========================================
   // LOAD BOOKINGS
   // =========================================
@@ -69,12 +77,24 @@ const AdminSchedule = () => {
         handleStorageChange
       );
     };
+=======
+  const [error, setError] = useState("");
+  const loadBookings = async () => {
+    try { setBookings(await fetchAllBookings()); setError(""); }
+    catch (err) { setError(getErrorMessage(err)); }
+  };
+  useEffect(() => {
+    loadBookings();
+    const timer = window.setInterval(loadBookings, 20000);
+    return () => window.clearInterval(timer);
+>>>>>>> origin/master
   }, []);
 
   // =========================================
   // APPROVED EVENTS
   // =========================================
 
+<<<<<<< HEAD
   const approvedEvents = useMemo(() => {
     return bookings
       .filter(
@@ -113,11 +133,22 @@ const AdminSchedule = () => {
         return dateA - dateB;
       });
   }, [bookings]);
+=======
+  const approvedEvents = useMemo(() => bookings
+    .filter((booking) => booking.status === "Approved")
+    .map((booking) => ({
+      ...booking,
+      venueName: booking.auditoriumName || "Unknown Venue",
+      venueLocation: booking.auditoriumLocation || "Location unavailable",
+    }))
+    .sort((a, b) => String(a.startDate || a.date).localeCompare(String(b.startDate || b.date))), [bookings]);
+>>>>>>> origin/master
 
   // =========================================
   // GROUP BY DATE
   // =========================================
 
+<<<<<<< HEAD
   const groupedEvents = useMemo(() => {
     return approvedEvents.reduce(
       (groups, event) => {
@@ -135,6 +166,21 @@ const AdminSchedule = () => {
       {}
     );
   }, [approvedEvents]);
+=======
+  const groupedEvents = useMemo(() => approvedEvents.reduce((groups, event) => {
+    const from = event.startDate || event.date;
+    const to = event.endDate || event.bookingEndDate || from;
+    const cursor = new Date(`${from}T12:00:00`);
+    const finish = new Date(`${to}T12:00:00`);
+    while (cursor <= finish) {
+      const day = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, "0")}-${String(cursor.getDate()).padStart(2, "0")}`;
+      if (!groups[day]) groups[day] = [];
+      groups[day].push({ ...event, scheduleDate: day });
+      cursor.setDate(cursor.getDate() + 1);
+    }
+    return groups;
+  }, {}), [approvedEvents]);
+>>>>>>> origin/master
 
   // =========================================
   // DATE FORMAT
@@ -187,6 +233,10 @@ const AdminSchedule = () => {
 
   return (
     <div className="space-y-8">
+<<<<<<< HEAD
+=======
+      {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
+>>>>>>> origin/master
 
       {/* =====================================
           HEADER

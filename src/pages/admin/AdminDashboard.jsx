@@ -1,4 +1,8 @@
 import { useEffect, useState } from "react";
+<<<<<<< HEAD
+=======
+import { fetchAllBookings, fetchUsers, fetchVenues, getErrorMessage } from "../../api/client";
+>>>>>>> origin/master
 import {
   ClipboardList,
   Clock3,
@@ -9,7 +13,10 @@ import {
   CalendarDays,
 } from "lucide-react";
 
+<<<<<<< HEAD
 import auditoriumData from "../../data/auditoriumData";
+=======
+>>>>>>> origin/master
 
 const AdminDashboard = () => {
   // =========================================
@@ -19,6 +26,7 @@ const AdminDashboard = () => {
   const [bookings, setBookings] = useState([]);
   const [users, setUsers] = useState([]);
 
+<<<<<<< HEAD
   // =========================================
   // LOAD DATA
   // =========================================
@@ -106,13 +114,38 @@ const AdminDashboard = () => {
         handleStorageChange
       );
     };
+=======
+  const [totalVenueCount, setTotalVenueCount] = useState(0);
+  const [loadError, setLoadError] = useState("");
+
+  const loadDashboardData = async () => {
+    try {
+      const [storedBookings, storedUsers, storedVenues] = await Promise.all([
+        fetchAllBookings(), fetchUsers(), fetchVenues(),
+      ]);
+      setBookings(storedBookings);
+      setUsers(storedUsers);
+      setTotalVenueCount(storedVenues.length);
+      setLoadError("");
+    } catch (err) { setLoadError(getErrorMessage(err)); }
+  };
+
+  useEffect(() => {
+    loadDashboardData();
+    const timer = window.setInterval(loadDashboardData, 20000);
+    return () => window.clearInterval(timer);
+>>>>>>> origin/master
   }, []);
 
   // =========================================
   // STATS
   // =========================================
 
+<<<<<<< HEAD
   const totalVenues = auditoriumData.length;
+=======
+  const totalVenues = totalVenueCount;
+>>>>>>> origin/master
 
   const totalUsers = users.length;
 
@@ -191,6 +224,15 @@ const AdminDashboard = () => {
   // RECENT BOOKINGS
   // =========================================
 
+<<<<<<< HEAD
+=======
+  const getBookingPeriod = (booking) => {
+    const start = booking.startDate || booking.date;
+    const end = booking.endDate || booking.bookingEndDate || start;
+    return end && end !== start ? `${start} – ${end}` : start || "Date not provided";
+  };
+
+>>>>>>> origin/master
   const recentBookings = [...bookings]
     .sort(
       (a, b) =>
@@ -228,6 +270,10 @@ const AdminDashboard = () => {
 
   return (
     <div className="space-y-8">
+<<<<<<< HEAD
+=======
+      {loadError && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{loadError}</div>}
+>>>>>>> origin/master
 
       {/* =====================================
           HEADER
@@ -375,8 +421,12 @@ const AdminDashboard = () => {
                     <span className="flex items-center gap-1">
                       <CalendarDays size={14} />
 
+<<<<<<< HEAD
                       {booking.date ||
                         "Date not provided"}
+=======
+                      {getBookingPeriod(booking)}
+>>>>>>> origin/master
                     </span>
 
                     {/* Time */}

@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import React from 'react'
+=======
+>>>>>>> origin/master
 import Navbar from '../components/layout/Navbar'
 import { Outlet } from 'react-router-dom'
 import Footer from '../components/layout/Footer'

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+<<<<<<< HEAD
 import {
   Bell,
   CheckCircle2,
@@ -271,6 +272,47 @@ const Notifications = () => {
   // ==========================================
   // NOTIFICATION ICON
   // ==========================================
+=======
+import { Bell, CheckCircle2, XCircle, AlertTriangle, Info, Trash2, Check } from "lucide-react";
+import { clearNotificationsApi, deleteNotificationApi, fetchNotifications, getErrorMessage, markAllNotificationsRead, markNotificationRead } from "../api/client";
+
+const Notifications = () => {
+  const [notifications, setNotifications] = useState([]);
+  const [error, setError] = useState("");
+
+  const loadNotifications = async () => {
+    try { setNotifications(await fetchNotifications()); setError(""); }
+    catch (err) { setError(getErrorMessage(err)); }
+  };
+
+  useEffect(() => {
+    if (!localStorage.getItem("token")) return;
+    loadNotifications();
+    const handleUpdate = () => loadNotifications();
+    window.addEventListener("notificationsUpdated", handleUpdate);
+    return () => window.removeEventListener("notificationsUpdated", handleUpdate);
+  }, []);
+
+  const markAsRead = async (id) => {
+    try { await markNotificationRead(id); await loadNotifications(); }
+    catch (err) { setError(getErrorMessage(err)); }
+  };
+  const markAllAsRead = async () => {
+    try { await markAllNotificationsRead(); await loadNotifications(); }
+    catch (err) { setError(getErrorMessage(err)); }
+  };
+  const deleteNotification = async (id) => {
+    try { await deleteNotificationApi(id); await loadNotifications(); }
+    catch (err) { setError(getErrorMessage(err)); }
+  };
+  const clearAllNotifications = async () => {
+    try { await clearNotificationsApi(); await loadNotifications(); }
+    catch (err) { setError(getErrorMessage(err)); }
+  };
+
+  // NOTIFICATION ICON
+
+>>>>>>> origin/master
 
   const getNotificationIcon = (type) => {
     switch (type) {
@@ -308,9 +350,15 @@ const Notifications = () => {
     }
   };
 
+<<<<<<< HEAD
   // ==========================================
   // DATE FORMAT
   // ==========================================
+=======
+  
+  // DATE FORMAT
+ 
+>>>>>>> origin/master
 
   const formatDate = (date) => {
     if (!date) {
@@ -332,19 +380,30 @@ const Notifications = () => {
     );
   };
 
+<<<<<<< HEAD
   // ==========================================
   // UNREAD COUNT
   // ==========================================
 
+=======
+  // UNREAD COUNT
+ 
+>>>>>>> origin/master
   const unreadCount =
     notifications.filter(
       (notification) =>
         !notification.read
     ).length;
 
+<<<<<<< HEAD
   // ==========================================
   // UI
   // ==========================================
+=======
+ 
+  // UI
+ 
+>>>>>>> origin/master
 
   return (
     <main className="min-h-screen bg-gray-50 py-12">
@@ -376,6 +435,11 @@ const Notifications = () => {
           </div>
         </div>
 
+<<<<<<< HEAD
+=======
+        {error && <div role="alert" className="mb-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+
+>>>>>>> origin/master
         {/* ACTION BAR */}
 
         {notifications.length > 0 && (

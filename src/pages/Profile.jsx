@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+<<<<<<< HEAD
 import {
   FaUser,
   FaEnvelope,
@@ -33,10 +34,22 @@ const Profile = () => {
   const [profileMessage, setProfileMessage] = useState("");
   const [profileError, setProfileError] = useState("");
 
+=======
+import { FaUser, FaEnvelope, FaPhone, FaGraduationCap, FaUsers, FaIdCard, FaLock, FaSave } from "react-icons/fa";
+import { changePassword, fetchCurrentUser, getErrorMessage, updateProfile } from "../api/client";
+
+const Profile = () => {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({ name: "", registrationNumber: "", email: "", phone: "", department: "", batch: "", role: "student" });
+  const [passwordData, setPasswordData] = useState({ currentPassword: "", newPassword: "", confirmPassword: "" });
+  const [profileMessage, setProfileMessage] = useState("");
+  const [profileError, setProfileError] = useState("");
+>>>>>>> origin/master
   const [passwordMessage, setPasswordMessage] = useState("");
   const [passwordError, setPasswordError] = useState("");
 
   useEffect(() => {
+<<<<<<< HEAD
     const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
     if (!currentUser) {
@@ -53,10 +66,18 @@ const Profile = () => {
       batch: currentUser.batch || "",
       role: currentUser.role || "student",
     });
+=======
+    if (!localStorage.getItem("token")) { navigate("/login", { replace: true }); return; }
+    fetchCurrentUser().then((user) => setFormData({
+      name: user.name || "", registrationNumber: user.registrationNumber || "", email: user.email || "",
+      phone: user.phone || "", department: user.department || "", batch: user.batch || "", role: user.role || "student",
+    })).catch(() => navigate("/login", { replace: true }));
+>>>>>>> origin/master
   }, [navigate]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+<<<<<<< HEAD
 
     setFormData((prev) => ({
       ...prev,
@@ -224,6 +245,33 @@ const Profile = () => {
     setTimeout(() => {
       setPasswordMessage("");
     }, 3000);
+=======
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    setProfileMessage(""); setProfileError("");
+  };
+  const handlePasswordChange = (e) => {
+    const { name, value } = e.target;
+    setPasswordData((prev) => ({ ...prev, [name]: value }));
+    setPasswordMessage(""); setPasswordError("");
+  };
+  const handleProfileSubmit = async (e) => {
+    e.preventDefault(); setProfileMessage(""); setProfileError("");
+    try {
+      const result = await updateProfile({ ...formData, name: formData.name.trim(), registrationNumber: formData.registrationNumber.trim(), email: formData.email.trim() });
+      const user = result.user;
+      setFormData({ name: user.name || "", registrationNumber: user.registrationNumber || "", email: user.email || "", phone: user.phone || "", department: user.department || "", batch: user.batch || "", role: user.role || "student" });
+      window.dispatchEvent(new Event("userUpdated"));
+      setProfileMessage(result.message || "Profile updated successfully!");
+    } catch (err) { setProfileError(getErrorMessage(err)); }
+  };
+  const handlePasswordSubmit = async (e) => {
+    e.preventDefault(); setPasswordMessage(""); setPasswordError("");
+    try {
+      const result = await changePassword(passwordData);
+      setPasswordData({ currentPassword: "", newPassword: "", confirmPassword: "" });
+      setPasswordMessage(result.message || "Password changed successfully!");
+    } catch (err) { setPasswordError(getErrorMessage(err)); }
+>>>>>>> origin/master
   };
 
   return (

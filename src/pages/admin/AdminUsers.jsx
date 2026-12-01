@@ -1,5 +1,9 @@
 
 import { useEffect, useMemo, useState } from "react";
+<<<<<<< HEAD
+=======
+import { fetchAllBookings, fetchUsers, getErrorMessage, setUserStatus } from "../../api/client";
+>>>>>>> origin/master
 import {
   Search,
   Users,
@@ -22,6 +26,7 @@ const AdminUsers = () => {
   const [filter, setFilter] = useState("All");
   const [selectedUser, setSelectedUser] = useState(null);
 
+<<<<<<< HEAD
   // ---------------------------------------
   // Load data
   // ---------------------------------------
@@ -47,10 +52,21 @@ const AdminUsers = () => {
       "users",
       JSON.stringify(normalizedUsers)
     );
+=======
+  const [error, setError] = useState("");
+  const loadData = async () => {
+    try {
+      const [storedUsers, storedBookings] = await Promise.all([fetchUsers(), fetchAllBookings()]);
+      setUsers(storedUsers);
+      setBookings(storedBookings);
+      setError("");
+    } catch (err) { setError(getErrorMessage(err)); }
+>>>>>>> origin/master
   };
 
   useEffect(() => {
     loadData();
+<<<<<<< HEAD
 
     // Update when localStorage changes
     const handleStorageUpdate = () => {
@@ -78,6 +94,10 @@ const AdminUsers = () => {
         handleStorageUpdate
       );
     };
+=======
+    const timer = window.setInterval(loadData, 20000);
+    return () => window.clearInterval(timer);
+>>>>>>> origin/master
   }, []);
 
   // ---------------------------------------
@@ -118,6 +138,7 @@ const AdminUsers = () => {
     ).length;
   };
 
+<<<<<<< HEAD
   // ---------------------------------------
   // Notification
   // ---------------------------------------
@@ -249,6 +270,19 @@ const AdminUsers = () => {
     alert(
       `${targetUser.name}'s account has been ${actionText}.`
     );
+=======
+  // User status is stored in MySQL; the backend also creates the notification.
+  const changeUserStatus = async (userId, newStatus) => {
+    try {
+      const result = await setUserStatus(userId, newStatus);
+      setUsers((prev) => prev.map((user) => Number(user.id) === Number(userId) ? result.user : user));
+      setSelectedUser(result.user);
+    } catch (err) {
+      const message = getErrorMessage(err);
+      setError(message);
+      window.alert(message);
+    }
+>>>>>>> origin/master
   };
 
   // ---------------------------------------
@@ -283,6 +317,10 @@ const AdminUsers = () => {
 
   return (
     <div className="space-y-8">
+<<<<<<< HEAD
+=======
+      {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
+>>>>>>> origin/master
 
       {/* Header */}
       <div>

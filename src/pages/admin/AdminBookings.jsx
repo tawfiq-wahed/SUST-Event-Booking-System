@@ -1,4 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
+<<<<<<< HEAD
+=======
+import { fetchAllBookings, getErrorMessage, setBookingStatus, toMediaUrl } from "../../api/client";
+>>>>>>> origin/master
 
 import {
   CalendarDays,
@@ -21,6 +25,7 @@ const AdminBookings = () => {
   const [selectedBooking, setSelectedBooking] =
     useState(null);
 
+<<<<<<< HEAD
   // =========================================================
   // LOAD BOOKINGS
   // =========================================================
@@ -92,6 +97,27 @@ const AdminBookings = () => {
     };
   }, []);
 
+=======
+  // Load booking requests from MySQL.
+  const loadBookings = async () => {
+    try {
+      const rows = await fetchAllBookings();
+      setBookings(rows);
+      setError("");
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
+  };
+
+  useEffect(() => {
+    loadBookings();
+    const interval = window.setInterval(loadBookings, 20000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const [error, setError] = useState("");
+
+>>>>>>> origin/master
   // =========================================================
   // FILTER
   // =========================================================
@@ -202,6 +228,7 @@ const AdminBookings = () => {
     return "Time not provided";
   };
 
+<<<<<<< HEAD
   // =========================================================
   // TIME TEXT
   // =========================================================
@@ -568,6 +595,25 @@ const AdminBookings = () => {
     setSelectedBooking(
       updatedBooking || null
     );
+=======
+  // The backend validates conflicts, updates status, and creates the user notification transactionally.
+  const updateBookingStatus = async (bookingId, newStatus) => {
+    try {
+      const result = await setBookingStatus(bookingId, newStatus);
+      await loadBookings();
+      setSelectedBooking(result.booking || null);
+    } catch (err) {
+      const message = getErrorMessage(err);
+      setError(message);
+      window.alert(message);
+    }
+  };
+
+  const getBookingPeriod = (booking) => {
+    const start = booking.startDate || booking.date;
+    const end = booking.endDate || booking.bookingEndDate || start;
+    return end && end !== start ? `${start} – ${end}` : start || "Date not provided";
+>>>>>>> origin/master
   };
 
   // =========================================================
@@ -629,6 +675,10 @@ const AdminBookings = () => {
 
   return (
     <div className="space-y-8">
+<<<<<<< HEAD
+=======
+      {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
+>>>>>>> origin/master
 
       {/* HEADER */}
 
@@ -801,8 +851,12 @@ const AdminBookings = () => {
                             className="text-green-700"
                           />
 
+<<<<<<< HEAD
                           {booking.date ||
                             "Date not provided"}
+=======
+                          {getBookingPeriod(booking)}
+>>>>>>> origin/master
                         </div>
 
                         <div className="flex items-start gap-2">
@@ -1071,8 +1125,12 @@ const AdminBookings = () => {
                     </p>
 
                     <p className="mt-1 font-medium text-gray-800">
+<<<<<<< HEAD
                       {selectedBooking.date ||
                         "Not provided"}
+=======
+                      {getBookingPeriod(selectedBooking)}
+>>>>>>> origin/master
                     </p>
 
                   </div>
@@ -1300,9 +1358,13 @@ const AdminBookings = () => {
                 {selectedBooking.posterUrl ? (
 
                   <img
+<<<<<<< HEAD
                     src={
                       selectedBooking.posterUrl
                     }
+=======
+                    src={toMediaUrl(selectedBooking.posterUrl)}
+>>>>>>> origin/master
                     alt={
                       selectedBooking.eventTitle ||
                       "Event poster"

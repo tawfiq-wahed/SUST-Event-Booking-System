@@ -11,6 +11,10 @@ import {
 } from "react-icons/fa";
 
 import Button from "../components/ui/buttons";
+<<<<<<< HEAD
+=======
+import { registerUser, getErrorMessage } from "../api/client";
+>>>>>>> origin/master
 
 const Register = () => {
   const navigate = useNavigate();
@@ -36,7 +40,11 @@ const Register = () => {
     }));
   };
 
+<<<<<<< HEAD
   const handleSubmit = (e) => {
+=======
+  const handleSubmit = async (e) => {
+>>>>>>> origin/master
     e.preventDefault();
 
     setError("");
@@ -51,7 +59,10 @@ const Register = () => {
       confirmPassword,
     } = formData;
 
+<<<<<<< HEAD
     // Check empty fields
+=======
+>>>>>>> origin/master
     if (
       !name.trim() ||
       !registrationNumber.trim() ||
@@ -65,18 +76,25 @@ const Register = () => {
       return;
     }
 
+<<<<<<< HEAD
     // Check password length
+=======
+>>>>>>> origin/master
     if (password.length < 6) {
       setError("Password must be at least 6 characters.");
       return;
     }
 
+<<<<<<< HEAD
     // Check password match
+=======
+>>>>>>> origin/master
     if (password !== confirmPassword) {
       setError("Passwords do not match.");
       return;
     }
 
+<<<<<<< HEAD
     // Get existing users
     const existingUsers =
       JSON.parse(localStorage.getItem("users")) || [];
@@ -131,6 +149,23 @@ const Register = () => {
 
     // Go to login
     navigate("/login");
+=======
+    try {
+      await registerUser({
+        name: name.trim(),
+        registrationNumber: registrationNumber.trim(),
+        email: email.trim(),
+        role,
+        batch: batch.trim(),
+        password,
+        confirmPassword,
+      });
+
+      navigate("/login");
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
+>>>>>>> origin/master
   };
 
   return (

@@ -1,4 +1,8 @@
 import { useEffect, useState } from "react";
+<<<<<<< HEAD
+=======
+import { createVenue, deleteVenueApi, fetchVenues, getErrorMessage, updateVenueApi, toMediaUrl } from "../../api/client";
+>>>>>>> origin/master
 
 import {
   Building2,
@@ -11,6 +15,7 @@ import {
   Save,
 } from "lucide-react";
 
+<<<<<<< HEAD
 import {
   getVenues,
   addVenue,
@@ -18,11 +23,16 @@ import {
   deleteVenue,
 } from "../../utils/venueStorage";
 
+=======
+>>>>>>> origin/master
 const emptyForm = {
   name: "",
   capacity: "",
   location: "",
+<<<<<<< HEAD
   image: "",
+=======
+>>>>>>> origin/master
   facilities: "",
   availability: "Available",
 };
@@ -38,6 +48,7 @@ const AdminVenues = () => {
   const [formData, setFormData] =
     useState(emptyForm);
 
+<<<<<<< HEAD
   // =========================================
   // LOAD
   // =========================================
@@ -81,6 +92,15 @@ const AdminVenues = () => {
       );
     };
   }, []);
+=======
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const loadVenues = async () => {
+    try { setVenues(await fetchVenues()); setError(""); }
+    catch (err) { setError(getErrorMessage(err)); }
+  };
+  useEffect(() => { loadVenues(); }, []);
+>>>>>>> origin/master
 
   // =========================================
   // INPUT
@@ -119,7 +139,10 @@ const AdminVenues = () => {
       name: venue.name || "",
       capacity: venue.capacity || "",
       location: venue.location || "",
+<<<<<<< HEAD
       image: venue.image || "",
+=======
+>>>>>>> origin/master
       facilities:
         Array.isArray(venue.facilities)
           ? venue.facilities.join(", ")
@@ -132,6 +155,7 @@ const AdminVenues = () => {
     setShowModal(true);
   };
 
+<<<<<<< HEAD
   // =========================================
   // SAVE
   // =========================================
@@ -192,12 +216,33 @@ const AdminVenues = () => {
     setShowModal(false);
     setEditingVenue(null);
     setFormData(emptyForm);
+=======
+  const handleSave = async () => {
+    if (!formData.name.trim() || !formData.capacity || Number(formData.capacity) <= 0 || !formData.location.trim()) {
+      setError("Enter a venue name, valid capacity, and location.");
+      return;
+    }
+    const venueData = {
+      name: formData.name.trim(), capacity: Number(formData.capacity), location: formData.location.trim(),
+      facilities: formData.facilities.split(",").map((item) => item.trim()).filter(Boolean),
+      availability: formData.availability,
+    };
+    setSaving(true); setError("");
+    try {
+      if (editingVenue) await updateVenueApi(editingVenue.id, venueData);
+      else await createVenue(venueData);
+      await loadVenues();
+      setShowModal(false); setEditingVenue(null); setFormData(emptyForm);
+    } catch (err) { setError(getErrorMessage(err)); }
+    finally { setSaving(false); }
+>>>>>>> origin/master
   };
 
   // =========================================
   // DELETE
   // =========================================
 
+<<<<<<< HEAD
   const handleDelete = (venue) => {
     const confirmed = window.confirm(
       `Are you sure you want to delete "${venue.name}"?`
@@ -208,6 +253,13 @@ const AdminVenues = () => {
     deleteVenue(venue.id);
 
     loadVenues();
+=======
+  const handleDelete = async (venue) => {
+    const confirmed = window.confirm(`Are you sure you want to delete "${venue.name}"?`);
+    if (!confirmed) return;
+    try { await deleteVenueApi(venue.id); await loadVenues(); }
+    catch (err) { setError(getErrorMessage(err)); }
+>>>>>>> origin/master
   };
 
   // =========================================
@@ -217,6 +269,10 @@ const AdminVenues = () => {
   return (
     <div className="space-y-8">
 
+<<<<<<< HEAD
+=======
+      {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
+>>>>>>> origin/master
       {/* HEADER */}
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -313,7 +369,11 @@ const AdminVenues = () => {
               <div className="relative h-48 bg-gray-100">
 
                 <img
+<<<<<<< HEAD
                   src={venue.image}
+=======
+                  src={toMediaUrl(venue.image)}
+>>>>>>> origin/master
                   alt={venue.name}
                   className="h-full w-full object-cover"
                 />
@@ -433,7 +493,12 @@ const AdminVenues = () => {
             }
           >
 
+<<<<<<< HEAD
             {/* HEADER */}
+=======
+            {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
+      {/* HEADER */}
+>>>>>>> origin/master
 
             <div className="flex items-start justify-between border-b border-gray-200 p-6">
 
@@ -523,6 +588,7 @@ const AdminVenues = () => {
 
               </div>
 
+<<<<<<< HEAD
               {/* IMAGE */}
 
               <div>
@@ -543,6 +609,11 @@ const AdminVenues = () => {
                   Leave empty to use the default image.
                 </p>
 
+=======
+              {/* The original venue pictures are fixed and cannot be edited here. */}
+              <div className="rounded-xl border border-green-100 bg-green-50 p-3 text-sm text-green-800">
+                Original SUST venue pictures are fixed and will remain unchanged.
+>>>>>>> origin/master
               </div>
 
               {/* FACILITIES */}
@@ -613,6 +684,7 @@ const AdminVenues = () => {
               <button
                 type="button"
                 onClick={handleSave}
+<<<<<<< HEAD
                 className="inline-flex items-center gap-2 rounded-xl bg-green-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-900"
               >
                 <Save size={17} />
@@ -620,6 +692,14 @@ const AdminVenues = () => {
                 {editingVenue
                   ? "Save Changes"
                   : "Add Venue"}
+=======
+                disabled={saving}
+                className="inline-flex items-center gap-2 rounded-xl bg-green-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-900 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <Save size={17} />
+
+                {saving ? "Saving…" : editingVenue ? "Save Changes" : "Add Venue"}
+>>>>>>> origin/master
               </button>
 
             </div>
