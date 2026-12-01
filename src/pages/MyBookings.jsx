@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -530,6 +531,8 @@ const MyBookings = () => {
 export default MyBookings;
 
 =======
+=======
+>>>>>>> 94515b4 (full backend)
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { CalendarDays, Clock3, MapPin, Users, Eye, RefreshCw } from "lucide-react";
@@ -560,4 +563,7 @@ const MyBookings = () => {
   </div></main>;
 };
 export default MyBookings;
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)

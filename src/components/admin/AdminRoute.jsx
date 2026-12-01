@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 import { Navigate, Outlet } from "react-router-dom";
 
@@ -21,6 +22,8 @@ const AdminRoute = () => {
 export default AdminRoute;
 
 =======
+=======
+>>>>>>> 94515b4 (full backend)
 import { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import { fetchCurrentUser } from "../../api/client";
@@ -40,4 +43,7 @@ const AdminRoute = () => {
   return <Outlet />;
 };
 export default AdminRoute;
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)

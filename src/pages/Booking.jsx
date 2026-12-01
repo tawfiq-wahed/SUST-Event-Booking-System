@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { useParams, Link, useNavigate } from "react-router-dom";
 import {
   ChevronLeft,
@@ -45,6 +46,8 @@ const TIME_SLOTS = [
   },
 ];
 =======
+=======
+>>>>>>> 94515b4 (full backend)
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, CalendarDays, Clock3, Users, MapPin, CheckCircle2 } from "lucide-react";
 import { createBooking, fetchCurrentUser, fetchVenue, getErrorMessage, toMediaUrl } from "../api/client";
@@ -75,11 +78,15 @@ const getDaysInRange = (from, to) => {
   }
   return dates;
 };
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
 
 const Booking = () => {
   const { auditoriumId } = useParams();
   const navigate = useNavigate();
+<<<<<<< HEAD
 <<<<<<< HEAD
 
   // =========================================================
@@ -1563,6 +1570,8 @@ const Booking = () => {
       </div>
 
 =======
+=======
+>>>>>>> 94515b4 (full backend)
   const [venue, setVenue] = useState(null);
   const [currentUser, setCurrentUser] = useState(null);
   const [startDate, setStartDate] = useState(localToday());
@@ -1746,13 +1755,20 @@ const Booking = () => {
           </section>
         </div>
       </div>
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
     </main>
   );
 };
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 export default Booking;
 =======
 export default Booking;
 >>>>>>> origin/master
+=======
+export default Booking;
+>>>>>>> 94515b4 (full backend)

@@ -1,8 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import { fetchAllBookings, getErrorMessage, setBookingStatus, toMediaUrl } from "../../api/client";
 >>>>>>> origin/master
+=======
+import { fetchAllBookings, getErrorMessage, setBookingStatus, toMediaUrl } from "../../api/client";
+>>>>>>> 94515b4 (full backend)
 
 import {
   CalendarDays,
@@ -25,6 +29,7 @@ const AdminBookings = () => {
   const [selectedBooking, setSelectedBooking] =
     useState(null);
 
+<<<<<<< HEAD
 <<<<<<< HEAD
   // =========================================================
   // LOAD BOOKINGS
@@ -98,6 +103,8 @@ const AdminBookings = () => {
   }, []);
 
 =======
+=======
+>>>>>>> 94515b4 (full backend)
   // Load booking requests from MySQL.
   const loadBookings = async () => {
     try {
@@ -117,7 +124,10 @@ const AdminBookings = () => {
 
   const [error, setError] = useState("");
 
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
   // =========================================================
   // FILTER
   // =========================================================
@@ -228,6 +238,7 @@ const AdminBookings = () => {
     return "Time not provided";
   };
 
+<<<<<<< HEAD
 <<<<<<< HEAD
   // =========================================================
   // TIME TEXT
@@ -596,6 +607,8 @@ const AdminBookings = () => {
       updatedBooking || null
     );
 =======
+=======
+>>>>>>> 94515b4 (full backend)
   // The backend validates conflicts, updates status, and creates the user notification transactionally.
   const updateBookingStatus = async (bookingId, newStatus) => {
     try {
@@ -613,7 +626,10 @@ const AdminBookings = () => {
     const start = booking.startDate || booking.date;
     const end = booking.endDate || booking.bookingEndDate || start;
     return end && end !== start ? `${start} – ${end}` : start || "Date not provided";
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
   };
 
   // =========================================================
@@ -676,9 +692,13 @@ const AdminBookings = () => {
   return (
     <div className="space-y-8">
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
       {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
 >>>>>>> origin/master
+=======
+      {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
+>>>>>>> 94515b4 (full backend)
 
       {/* HEADER */}
 
@@ -852,11 +872,15 @@ const AdminBookings = () => {
                           />
 
 <<<<<<< HEAD
+<<<<<<< HEAD
                           {booking.date ||
                             "Date not provided"}
 =======
                           {getBookingPeriod(booking)}
 >>>>>>> origin/master
+=======
+                          {getBookingPeriod(booking)}
+>>>>>>> 94515b4 (full backend)
                         </div>
 
                         <div className="flex items-start gap-2">
@@ -1126,11 +1150,15 @@ const AdminBookings = () => {
 
                     <p className="mt-1 font-medium text-gray-800">
 <<<<<<< HEAD
+<<<<<<< HEAD
                       {selectedBooking.date ||
                         "Not provided"}
 =======
                       {getBookingPeriod(selectedBooking)}
 >>>>>>> origin/master
+=======
+                      {getBookingPeriod(selectedBooking)}
+>>>>>>> 94515b4 (full backend)
                     </p>
 
                   </div>
@@ -1359,12 +1387,16 @@ const AdminBookings = () => {
 
                   <img
 <<<<<<< HEAD
+<<<<<<< HEAD
                     src={
                       selectedBooking.posterUrl
                     }
 =======
                     src={toMediaUrl(selectedBooking.posterUrl)}
 >>>>>>> origin/master
+=======
+                    src={toMediaUrl(selectedBooking.posterUrl)}
+>>>>>>> 94515b4 (full backend)
                     alt={
                       selectedBooking.eventTitle ||
                       "Event poster"

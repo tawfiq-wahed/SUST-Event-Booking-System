@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 <<<<<<< HEAD
+<<<<<<< HEAD
 import {
   Bell,
   CheckCircle2,
@@ -273,6 +274,8 @@ const Notifications = () => {
   // NOTIFICATION ICON
   // ==========================================
 =======
+=======
+>>>>>>> 94515b4 (full backend)
 import { Bell, CheckCircle2, XCircle, AlertTriangle, Info, Trash2, Check } from "lucide-react";
 import { clearNotificationsApi, deleteNotificationApi, fetchNotifications, getErrorMessage, markAllNotificationsRead, markNotificationRead } from "../api/client";
 
@@ -312,7 +315,10 @@ const Notifications = () => {
 
   // NOTIFICATION ICON
 
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
 
   const getNotificationIcon = (type) => {
     switch (type) {
@@ -351,6 +357,7 @@ const Notifications = () => {
   };
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   // ==========================================
   // DATE FORMAT
   // ==========================================
@@ -359,6 +366,11 @@ const Notifications = () => {
   // DATE FORMAT
  
 >>>>>>> origin/master
+=======
+  
+  // DATE FORMAT
+ 
+>>>>>>> 94515b4 (full backend)
 
   const formatDate = (date) => {
     if (!date) {
@@ -381,6 +393,7 @@ const Notifications = () => {
   };
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   // ==========================================
   // UNREAD COUNT
   // ==========================================
@@ -389,12 +402,17 @@ const Notifications = () => {
   // UNREAD COUNT
  
 >>>>>>> origin/master
+=======
+  // UNREAD COUNT
+ 
+>>>>>>> 94515b4 (full backend)
   const unreadCount =
     notifications.filter(
       (notification) =>
         !notification.read
     ).length;
 
+<<<<<<< HEAD
 <<<<<<< HEAD
   // ==========================================
   // UI
@@ -404,6 +422,11 @@ const Notifications = () => {
   // UI
  
 >>>>>>> origin/master
+=======
+ 
+  // UI
+ 
+>>>>>>> 94515b4 (full backend)
 
   return (
     <main className="min-h-screen bg-gray-50 py-12">
@@ -436,10 +459,15 @@ const Notifications = () => {
         </div>
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         {error && <div role="alert" className="mb-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
 
 >>>>>>> origin/master
+=======
+        {error && <div role="alert" className="mb-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+
+>>>>>>> 94515b4 (full backend)
         {/* ACTION BAR */}
 
         {notifications.length > 0 && (

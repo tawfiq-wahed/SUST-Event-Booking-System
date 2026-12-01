@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 import EventCard from "../ui/EventCard";
 import eventsData from "../../data/eventsData";
@@ -276,6 +277,8 @@ const UpcomingEvents = () => {
 
 export default UpcomingEvents;
 =======
+=======
+>>>>>>> 94515b4 (full backend)
 import EventCard from "../ui/EventCard";
 import { fetchEvents, getErrorMessage } from "../../api/client";
 import { bookingToEvent } from "../../utils/eventHelpers";
@@ -302,4 +305,7 @@ const UpcomingEvents = () => {
   </div></section>;
 };
 export default UpcomingEvents;
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)

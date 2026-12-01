@@ -11,9 +11,13 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import Venues from "../pages/Venues";
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import VenueDetails from "../pages/VenueDetails";
 >>>>>>> origin/master
+=======
+import VenueDetails from "../pages/VenueDetails";
+>>>>>>> 94515b4 (full backend)
 import Dashboard from "../pages/Dashboard";
 import Notfound from "../pages/Notfound";
 import About from "../pages/About";
@@ -80,12 +84,18 @@ const Approute = () => {
             element={<Venues />}
           />
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 94515b4 (full backend)
           <Route
             path="/venues/:venueId"
             element={<VenueDetails />}
           />
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
 
           {/* Booking */}
           <Route

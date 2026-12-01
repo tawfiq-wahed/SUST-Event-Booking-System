@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 
@@ -567,6 +568,8 @@ const EventDetails = () => {
 
 export default EventDetails;
 =======
+=======
+>>>>>>> 94515b4 (full backend)
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, CalendarDays, Clock3, MapPin, Users, UserRound } from "lucide-react";
@@ -613,4 +616,7 @@ const EventDetails = () => {
   </div></main>;
 };
 export default EventDetails;
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)

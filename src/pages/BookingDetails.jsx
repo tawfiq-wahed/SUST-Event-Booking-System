@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 <<<<<<< HEAD
+<<<<<<< HEAD
 import {
   Link,
   useNavigate,
@@ -23,10 +24,16 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, CalendarDays, Clock3, MapPin, Users, UserRound, Mail, XCircle } from "lucide-react";
 import { cancelBooking, fetchBooking, getErrorMessage, toMediaUrl } from "../api/client";
 >>>>>>> origin/master
+=======
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { ArrowLeft, CalendarDays, Clock3, MapPin, Users, UserRound, Mail, XCircle } from "lucide-react";
+import { cancelBooking, fetchBooking, getErrorMessage, toMediaUrl } from "../api/client";
+>>>>>>> 94515b4 (full backend)
 
 const BookingDetails = () => {
   const { bookingId } = useParams();
   const navigate = useNavigate();
+<<<<<<< HEAD
 <<<<<<< HEAD
 
   const [booking, setBooking] =
@@ -661,6 +668,8 @@ const BookingDetails = () => {
 
 export default BookingDetails;
 =======
+=======
+>>>>>>> 94515b4 (full backend)
   const [booking, setBooking] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -695,4 +704,7 @@ export default BookingDetails;
     </div></article></div></main>;
 };
 export default BookingDetails;
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)

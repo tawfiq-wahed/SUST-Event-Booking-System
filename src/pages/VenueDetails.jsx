@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
@@ -424,6 +425,8 @@ const VenueDetails = () => {
 
 export default VenueDetails;
 =======
+=======
+>>>>>>> 94515b4 (full backend)
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Building2, MapPin, Users, CheckCircle2, XCircle } from "lucide-react";
@@ -450,4 +453,7 @@ const VenueDetails = () => {
     </article></div></section></main>;
 };
 export default VenueDetails;
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)

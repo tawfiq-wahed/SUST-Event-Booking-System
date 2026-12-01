@@ -12,9 +12,13 @@ import {
 
 import Button from "../components/ui/buttons";
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import { registerUser, getErrorMessage } from "../api/client";
 >>>>>>> origin/master
+=======
+import { registerUser, getErrorMessage } from "../api/client";
+>>>>>>> 94515b4 (full backend)
 
 const Register = () => {
   const navigate = useNavigate();
@@ -41,10 +45,14 @@ const Register = () => {
   };
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   const handleSubmit = (e) => {
 =======
   const handleSubmit = async (e) => {
 >>>>>>> origin/master
+=======
+  const handleSubmit = async (e) => {
+>>>>>>> 94515b4 (full backend)
     e.preventDefault();
 
     setError("");
@@ -60,9 +68,12 @@ const Register = () => {
     } = formData;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     // Check empty fields
 =======
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
     if (
       !name.trim() ||
       !registrationNumber.trim() ||
@@ -77,23 +88,30 @@ const Register = () => {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     // Check password length
 =======
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
     if (password.length < 6) {
       setError("Password must be at least 6 characters.");
       return;
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     // Check password match
 =======
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
     if (password !== confirmPassword) {
       setError("Passwords do not match.");
       return;
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     // Get existing users
     const existingUsers =
@@ -150,6 +168,8 @@ const Register = () => {
     // Go to login
     navigate("/login");
 =======
+=======
+>>>>>>> 94515b4 (full backend)
     try {
       await registerUser({
         name: name.trim(),
@@ -165,7 +185,10 @@ const Register = () => {
     } catch (err) {
       setError(getErrorMessage(err));
     }
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
   };
 
   return (

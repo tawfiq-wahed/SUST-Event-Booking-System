@@ -1,7 +1,10 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 import React from 'react'
 =======
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
 
 const Button = ({
   children,

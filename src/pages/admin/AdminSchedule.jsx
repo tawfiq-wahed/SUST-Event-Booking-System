@@ -1,8 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import { fetchAllBookings, getErrorMessage } from "../../api/client";
 >>>>>>> origin/master
+=======
+import { fetchAllBookings, getErrorMessage } from "../../api/client";
+>>>>>>> 94515b4 (full backend)
 import {
   CalendarDays,
   Clock3,
@@ -12,13 +16,17 @@ import {
 } from "lucide-react";
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import auditoriumData from "../../data/auditoriumData";
 =======
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
 
 const AdminSchedule = () => {
   const [bookings, setBookings] = useState([]);
 
+<<<<<<< HEAD
 <<<<<<< HEAD
   // =========================================
   // LOAD BOOKINGS
@@ -78,6 +86,8 @@ const AdminSchedule = () => {
       );
     };
 =======
+=======
+>>>>>>> 94515b4 (full backend)
   const [error, setError] = useState("");
   const loadBookings = async () => {
     try { setBookings(await fetchAllBookings()); setError(""); }
@@ -87,13 +97,17 @@ const AdminSchedule = () => {
     loadBookings();
     const timer = window.setInterval(loadBookings, 20000);
     return () => window.clearInterval(timer);
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
   }, []);
 
   // =========================================
   // APPROVED EVENTS
   // =========================================
 
+<<<<<<< HEAD
 <<<<<<< HEAD
   const approvedEvents = useMemo(() => {
     return bookings
@@ -134,6 +148,8 @@ const AdminSchedule = () => {
       });
   }, [bookings]);
 =======
+=======
+>>>>>>> 94515b4 (full backend)
   const approvedEvents = useMemo(() => bookings
     .filter((booking) => booking.status === "Approved")
     .map((booking) => ({
@@ -142,12 +158,16 @@ const AdminSchedule = () => {
       venueLocation: booking.auditoriumLocation || "Location unavailable",
     }))
     .sort((a, b) => String(a.startDate || a.date).localeCompare(String(b.startDate || b.date))), [bookings]);
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
 
   // =========================================
   // GROUP BY DATE
   // =========================================
 
+<<<<<<< HEAD
 <<<<<<< HEAD
   const groupedEvents = useMemo(() => {
     return approvedEvents.reduce(
@@ -167,6 +187,8 @@ const AdminSchedule = () => {
     );
   }, [approvedEvents]);
 =======
+=======
+>>>>>>> 94515b4 (full backend)
   const groupedEvents = useMemo(() => approvedEvents.reduce((groups, event) => {
     const from = event.startDate || event.date;
     const to = event.endDate || event.bookingEndDate || from;
@@ -180,7 +202,10 @@ const AdminSchedule = () => {
     }
     return groups;
   }, {}), [approvedEvents]);
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
 
   // =========================================
   // DATE FORMAT
@@ -234,9 +259,13 @@ const AdminSchedule = () => {
   return (
     <div className="space-y-8">
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
       {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
 >>>>>>> origin/master
+=======
+      {error && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
+>>>>>>> 94515b4 (full backend)
 
       {/* =====================================
           HEADER

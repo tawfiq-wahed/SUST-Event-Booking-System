@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -223,6 +224,8 @@ const Login = () => {
 };
 
 =======
+=======
+>>>>>>> 94515b4 (full backend)
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaEnvelope, FaLock, FaIdCard } from "react-icons/fa";
@@ -271,5 +274,8 @@ const Login = () => {
     </form><p className="mt-6 text-center text-sm text-gray-700">Don't have an account? <Link to="/register" className="font-semibold text-green-800 hover:underline">Register</Link></p></div>
   </div></main>;
 };
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
 export default Login;

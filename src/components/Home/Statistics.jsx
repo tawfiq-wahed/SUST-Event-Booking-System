@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 import {
   FaUsers,
   FaCalendarAlt,
@@ -64,6 +65,8 @@ const Statistics = () => {
         </div>
         
 =======
+=======
+>>>>>>> 94515b4 (full backend)
 import { useEffect, useState } from "react";
 import { FaUsers, FaCalendarAlt, FaBuilding, FaUniversity } from "react-icons/fa";
 import StatCard from "../ui/StatCard";
@@ -101,14 +104,21 @@ const Statistics = () => {
             <StatCard key={statistic.id} icon={statistic.icon} number={statistic.number} title={statistic.title} />
           ))}
         </div>
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
       </div>
     </section>
   );
 };
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 export default Statistics;
 =======
 export default Statistics;
 >>>>>>> origin/master
+=======
+export default Statistics;
+>>>>>>> 94515b4 (full backend)

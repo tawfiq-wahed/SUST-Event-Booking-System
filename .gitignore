@@ -23,7 +23,12 @@ dist-ssr
 *.sln
 *.sw?
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 backend/.env
 .env
 >>>>>>> origin/master
+=======
+backend/.env
+.env
+>>>>>>> 94515b4 (full backend)

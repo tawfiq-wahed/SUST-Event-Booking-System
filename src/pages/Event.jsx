@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 import eventsData from "../data/eventsData";
 import EventListCard from "../components/ui/EventListCard";
@@ -236,6 +237,8 @@ const Event = () => {
     setSelectedCategory("All");
 
 =======
+=======
+>>>>>>> 94515b4 (full backend)
 import EventListCard from "../components/ui/EventListCard";
 import { fetchEvents, getErrorMessage } from "../api/client";
 import { bookingToEvent } from "../utils/eventHelpers";
@@ -280,12 +283,16 @@ const Event = () => {
     setSearchTerm("");
     setSelectedCategory("All");
     setSelectedStatus("All");
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
     setSearchParams({});
   };
 
   return (
     <main className="min-h-screen bg-white">
+<<<<<<< HEAD
 <<<<<<< HEAD
 
       {/* =====================================================
@@ -455,6 +462,8 @@ const Event = () => {
       </section>
 
 =======
+=======
+>>>>>>> 94515b4 (full backend)
       <section className="bg-slate-50 py-20"><div className="mx-auto max-w-7xl px-6"><div className="max-w-3xl"><p className="text-sm font-semibold uppercase tracking-[0.2em] text-green-700">Events</p><h1 className="mt-3 text-4xl font-bold text-gray-900 md:text-5xl">University Events</h1><p className="mt-5 text-lg leading-8 text-gray-700">Discover approved events happening across the SUST campus, including upcoming, running, and past events.</p></div></div></section>
       <section className="py-16"><div className="mx-auto max-w-7xl px-6">
         <div className="mb-8"><h2 className="text-2xl font-bold text-gray-900">Events</h2><p className="mt-2 text-gray-600">Only approved booking requests appear here as published events.</p></div>
@@ -466,13 +475,20 @@ const Event = () => {
         {error && <div className="mb-6 rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
         {loading ? <p className="py-16 text-center text-gray-500">Loading events…</p> : filteredEvents.length ? <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-3">{filteredEvents.map((event) => <EventListCard key={event.id} event={event} />)}</div> : <div className="rounded-2xl bg-slate-50 px-6 py-16 text-center"><h3 className="text-xl font-semibold text-gray-900">No events found</h3><p className="mt-2 text-gray-500">Try a different search, category, or status.</p></div>}
       </div></section>
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
     </main>
   );
 };
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 export default Event;
 =======
 export default Event;
 >>>>>>> origin/master
+=======
+export default Event;
+>>>>>>> 94515b4 (full backend)

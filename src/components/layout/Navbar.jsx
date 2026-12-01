@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 import {
   Link,
   NavLink,
@@ -245,6 +246,8 @@ const Navbar = () => {
     );
 
 =======
+=======
+>>>>>>> 94515b4 (full backend)
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { HiBars3, HiXMark, HiBell } from "react-icons/hi2";
 import { FaArrowRight, FaUser, FaCheckCircle, FaTimesCircle, FaExclamationTriangle, FaInfoCircle } from "react-icons/fa";
@@ -291,11 +294,15 @@ const Navbar = () => {
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("currentUser"); // remove legacy cached profile from older versions
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
     setCurrentUser(null);
     setNotifications([]);
     setShowNotifications(false);
     setIsOpen(false);
+<<<<<<< HEAD
 <<<<<<< HEAD
 
     window.dispatchEvent(
@@ -404,6 +411,8 @@ const Navbar = () => {
   };
 
 =======
+=======
+>>>>>>> 94515b4 (full backend)
     navigate("/login", { replace: true });
   };
 
@@ -419,7 +428,10 @@ const Navbar = () => {
     try { await deleteNotificationApi(notificationId); await loadNotifications(); }
     catch { /* No local data is modified on failure. */ }
   };
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
   // ==========================================
   // NOTIFICATION ICON
   // ==========================================

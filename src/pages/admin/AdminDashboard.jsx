@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import { fetchAllBookings, fetchUsers, fetchVenues, getErrorMessage } from "../../api/client";
 >>>>>>> origin/master
+=======
+import { fetchAllBookings, fetchUsers, fetchVenues, getErrorMessage } from "../../api/client";
+>>>>>>> 94515b4 (full backend)
 import {
   ClipboardList,
   Clock3,
@@ -14,9 +18,12 @@ import {
 } from "lucide-react";
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import auditoriumData from "../../data/auditoriumData";
 =======
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
 
 const AdminDashboard = () => {
   // =========================================
@@ -26,6 +33,7 @@ const AdminDashboard = () => {
   const [bookings, setBookings] = useState([]);
   const [users, setUsers] = useState([]);
 
+<<<<<<< HEAD
 <<<<<<< HEAD
   // =========================================
   // LOAD DATA
@@ -115,6 +123,8 @@ const AdminDashboard = () => {
       );
     };
 =======
+=======
+>>>>>>> 94515b4 (full backend)
   const [totalVenueCount, setTotalVenueCount] = useState(0);
   const [loadError, setLoadError] = useState("");
 
@@ -134,7 +144,10 @@ const AdminDashboard = () => {
     loadDashboardData();
     const timer = window.setInterval(loadDashboardData, 20000);
     return () => window.clearInterval(timer);
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
   }, []);
 
   // =========================================
@@ -142,10 +155,14 @@ const AdminDashboard = () => {
   // =========================================
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   const totalVenues = auditoriumData.length;
 =======
   const totalVenues = totalVenueCount;
 >>>>>>> origin/master
+=======
+  const totalVenues = totalVenueCount;
+>>>>>>> 94515b4 (full backend)
 
   const totalUsers = users.length;
 
@@ -225,14 +242,20 @@ const AdminDashboard = () => {
   // =========================================
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 94515b4 (full backend)
   const getBookingPeriod = (booking) => {
     const start = booking.startDate || booking.date;
     const end = booking.endDate || booking.bookingEndDate || start;
     return end && end !== start ? `${start} – ${end}` : start || "Date not provided";
   };
 
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
   const recentBookings = [...bookings]
     .sort(
       (a, b) =>
@@ -271,9 +294,13 @@ const AdminDashboard = () => {
   return (
     <div className="space-y-8">
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
       {loadError && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{loadError}</div>}
 >>>>>>> origin/master
+=======
+      {loadError && <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{loadError}</div>}
+>>>>>>> 94515b4 (full backend)
 
       {/* =====================================
           HEADER
@@ -422,11 +449,15 @@ const AdminDashboard = () => {
                       <CalendarDays size={14} />
 
 <<<<<<< HEAD
+<<<<<<< HEAD
                       {booking.date ||
                         "Date not provided"}
 =======
                       {getBookingPeriod(booking)}
 >>>>>>> origin/master
+=======
+                      {getBookingPeriod(booking)}
+>>>>>>> 94515b4 (full backend)
                     </span>
 
                     {/* Time */}

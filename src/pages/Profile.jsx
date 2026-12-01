@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 <<<<<<< HEAD
+<<<<<<< HEAD
 import {
   FaUser,
   FaEnvelope,
@@ -35,6 +36,8 @@ const Profile = () => {
   const [profileError, setProfileError] = useState("");
 
 =======
+=======
+>>>>>>> 94515b4 (full backend)
 import { FaUser, FaEnvelope, FaPhone, FaGraduationCap, FaUsers, FaIdCard, FaLock, FaSave } from "react-icons/fa";
 import { changePassword, fetchCurrentUser, getErrorMessage, updateProfile } from "../api/client";
 
@@ -44,11 +47,15 @@ const Profile = () => {
   const [passwordData, setPasswordData] = useState({ currentPassword: "", newPassword: "", confirmPassword: "" });
   const [profileMessage, setProfileMessage] = useState("");
   const [profileError, setProfileError] = useState("");
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
   const [passwordMessage, setPasswordMessage] = useState("");
   const [passwordError, setPasswordError] = useState("");
 
   useEffect(() => {
+<<<<<<< HEAD
 <<<<<<< HEAD
     const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
@@ -67,16 +74,22 @@ const Profile = () => {
       role: currentUser.role || "student",
     });
 =======
+=======
+>>>>>>> 94515b4 (full backend)
     if (!localStorage.getItem("token")) { navigate("/login", { replace: true }); return; }
     fetchCurrentUser().then((user) => setFormData({
       name: user.name || "", registrationNumber: user.registrationNumber || "", email: user.email || "",
       phone: user.phone || "", department: user.department || "", batch: user.batch || "", role: user.role || "student",
     })).catch(() => navigate("/login", { replace: true }));
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
   }, [navigate]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+<<<<<<< HEAD
 <<<<<<< HEAD
 
     setFormData((prev) => ({
@@ -246,6 +259,8 @@ const Profile = () => {
       setPasswordMessage("");
     }, 3000);
 =======
+=======
+>>>>>>> 94515b4 (full backend)
     setFormData((prev) => ({ ...prev, [name]: value }));
     setProfileMessage(""); setProfileError("");
   };
@@ -271,7 +286,10 @@ const Profile = () => {
       setPasswordData({ currentPassword: "", newPassword: "", confirmPassword: "" });
       setPasswordMessage(result.message || "Password changed successfully!");
     } catch (err) { setPasswordError(getErrorMessage(err)); }
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
   };
 
   return (

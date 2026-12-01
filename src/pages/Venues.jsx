@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 import {
   Users,
@@ -345,6 +346,8 @@ const Venues = () => {
 
 export default Venues;
 =======
+=======
+>>>>>>> 94515b4 (full backend)
 import { Users, MapPin, Eye, CalendarCheck } from "lucide-react";
 import { fetchVenues, getErrorMessage, toMediaUrl } from "../api/client";
 
@@ -376,4 +379,7 @@ const Venues = () => {
   </main>;
 };
 export default Venues;
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)

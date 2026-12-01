@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 import auditoriumData from "../../data/auditoriumData";
 import AuditoriumCard from "../ui/AuditoriumCard";
 
@@ -40,6 +41,8 @@ const AuditoriumSection = () => {
 
 export default AuditoriumSection;
 =======
+=======
+>>>>>>> 94515b4 (full backend)
 import { useEffect, useState } from "react";
 import AuditoriumCard from "../ui/AuditoriumCard";
 import { fetchVenues, getErrorMessage } from "../../api/client";
@@ -59,4 +62,7 @@ const AuditoriumSection = () => {
   </div></section>;
 };
 export default AuditoriumSection;
+<<<<<<< HEAD
 >>>>>>> origin/master
+=======
+>>>>>>> 94515b4 (full backend)
